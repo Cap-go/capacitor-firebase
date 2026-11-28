@@ -22,6 +22,7 @@ final class FirebaseRemoteConfigPluginTests: XCTestCase {
             "getString",
             "getAll",
             "setMinimumFetchInterval",
+            "setCustomSignals",
             "setDefaults",
             "setSettings",
             "addConfigUpdateListener",

@@ -1,5 +1,6 @@
 import XCTest
 import Capacitor
+import FirebaseAnalytics
 #if canImport(Plugin)
 @testable import Plugin
 #elseif canImport(CapgoFirebaseAnalyticsPlugin)
@@ -14,20 +15,20 @@ final class FirebaseAnalyticsPluginTests: XCTestCase {
         XCTAssertEqual(plugin.pluginMethods.map(\.name), [
             "getAppInstanceId",
             "getSessionId",
-            "setConsent",
-            "setUserId",
-            "setUserProperty",
-            "setCurrentScreen",
-            "logEvent",
-            "setSessionTimeoutDuration",
-            "setEnabled",
-            "isEnabled",
-            "resetAnalyticsData",
-            "logTransaction",
             "initiateOnDeviceConversionMeasurementWithEmailAddress",
-            "initiateOnDeviceConversionMeasurementWithPhoneNumber",
             "initiateOnDeviceConversionMeasurementWithHashedEmailAddress",
             "initiateOnDeviceConversionMeasurementWithHashedPhoneNumber",
+            "initiateOnDeviceConversionMeasurementWithPhoneNumber",
+            "isEnabled",
+            "logEvent",
+            "logTransaction",
+            "resetAnalyticsData",
+            "setConsent",
+            "setCurrentScreen",
+            "setEnabled",
+            "setSessionTimeoutDuration",
+            "setUserId",
+            "setUserProperty",
             "getPluginVersion"
         ])
     }
@@ -41,16 +42,24 @@ final class FirebaseAnalyticsPluginTests: XCTestCase {
         XCTAssertNotNil(version?.range(of: #"^\d+\.\d+\.\d+"#, options: .regularExpression))
     }
 
-    func testLogEventRejectsWhenNameIsMissing() {
-        let plugin = FirebaseAnalyticsPlugin()
-        let outcome = invoke(plugin.logEvent, method: "logEvent")
-        XCTAssertEqual(outcome.message, plugin.errorNameMissing)
+    func testLogEventOptionsThrowsWhenNameIsMissing() throws {
+        let call = try makeCall(method: "logEvent")
+        XCTAssertThrowsError(try LogEventOptions(call)) { error in
+            XCTAssertEqual(
+                (error as? CustomError)?.localizedDescription,
+                CustomError.nameMissing.localizedDescription
+            )
+        }
     }
 
-    func testSetEnabledRejectsWhenEnabledIsMissing() {
-        let plugin = FirebaseAnalyticsPlugin()
-        let outcome = invoke(plugin.setEnabled, method: "setEnabled")
-        XCTAssertEqual(outcome.message, plugin.errorEnabledMissing)
+    func testSetEnabledOptionsThrowsWhenEnabledIsMissing() throws {
+        let call = try makeCall(method: "setEnabled")
+        XCTAssertThrowsError(try SetEnabledOptions(call)) { error in
+            XCTAssertEqual(
+                (error as? CustomError)?.localizedDescription,
+                CustomError.enabledMissing.localizedDescription
+            )
+        }
     }
 
     func testNormalizeEmailFollowsAnalyticsHashingRules() throws {
@@ -122,3 +131,66 @@ private func makeCall(method: String, options: [String: Any] = [:]) throws -> CA
     )
 }
 
+/// Loads the plugin in a test bundle that has no GoogleService-Info.plist and no default
+/// FirebaseApp, so `load()` leaves the native implementation nil. Every bridged call must
+/// settle with the not-configured rejection instead of hanging or crashing.
+final class FirebaseAnalyticsUnconfiguredTests: XCTestCase {
+    private let notConfiguredMessage = "Firebase is not configured: GoogleService-Info.plist is missing from the app bundle."
+    private var plugin: FirebaseAnalyticsPlugin!
+
+    override func setUp() {
+        super.setUp()
+        plugin = FirebaseAnalyticsPlugin()
+        plugin.load()
+    }
+
+    override func tearDown() {
+        plugin = nil
+        super.tearDown()
+    }
+
+    private func assertRejectsNotConfigured(
+        _ method: String,
+        _ options: [AnyHashable: Any],
+        file: StaticString = #filePath,
+        line: UInt = #line,
+        invoke: (CAPPluginCall) -> Void
+    ) {
+        let settled = expectation(description: "\(method) settles")
+        var rejection: String?
+        var resolved = false
+        let call = CAPPluginCall(
+            callbackId: "tori-\(method)",
+            methodName: method,
+            options: options,
+            success: { _, _ in
+                resolved = true
+                settled.fulfill()
+            },
+            error: { error in
+                rejection = error?.message
+                settled.fulfill()
+            }
+        )
+        invoke(call!)
+        wait(for: [settled], timeout: 5)
+        XCTAssertFalse(resolved, "\(method) resolved instead of rejecting", file: file, line: line)
+        XCTAssertEqual(rejection, notConfiguredMessage, "\(method) rejection message", file: file, line: line)
+    }
+
+    func testGetAppInstanceIdRejectsWhenFirebaseIsNotConfigured() {
+        assertRejectsNotConfigured("getAppInstanceId", [:]) { self.plugin.getAppInstanceId($0) }
+    }
+
+    func testSetEnabledRejectsWhenFirebaseIsNotConfigured() {
+        assertRejectsNotConfigured("setEnabled", ["enabled": true]) { self.plugin.setEnabled($0) }
+    }
+
+    func testLogEventRejectsWhenFirebaseIsNotConfigured() {
+        assertRejectsNotConfigured("logEvent", ["name": "tori_test"]) { self.plugin.logEvent($0) }
+    }
+
+    func testSetUserIdRejectsWhenFirebaseIsNotConfigured() {
+        assertRejectsNotConfigured("setUserId", ["userId": "tori"]) { self.plugin.setUserId($0) }
+    }
+}
