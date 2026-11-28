@@ -6,7 +6,10 @@
 // Speed notes for CI:
 // - Pin arm64 only (ONLY_ACTIVE_ARCH) so xcodebuild does not also compile x86_64.
 // - Disable the compiler index store; it is unused in this smoke test and adds compile time.
-// - Reuse IOS_TEST_UDID when set, otherwise prefer an already-booted iPhone, else the newest one.
+// - Compile Swift in whole-module mode and skip debug symbols / clang module debug info: a clean
+//   build has no incremental benefit from per-file batches (about 20% less CPU on authentication).
+// - Reuse IOS_TEST_UDID when set, otherwise prefer an already-booted iPhone (CI boots one early
+//   in scripts/ios-prewarm-simulator.mjs), else the newest one.
 // - Simulator signing is skipped (CODE_SIGNING_ALLOWED=NO).
 // - IPHONEOS_DEPLOYMENT_TARGET=15.0 so older pod targets still compile on Xcode 27.
 // IOS_TEST_DERIVED_DATA optionally sets xcodebuild's -derivedDataPath.
@@ -48,6 +51,9 @@ const args = [
   'NO',
   'ONLY_ACTIVE_ARCH=YES',
   'COMPILER_INDEX_STORE_ENABLE=NO',
+  'GCC_GENERATE_DEBUGGING_SYMBOLS=NO',
+  'CLANG_ENABLE_MODULE_DEBUGGING=NO',
+  'SWIFT_COMPILATION_MODE=wholemodule',
   'CODE_SIGNING_ALLOWED=NO',
   'IPHONEOS_DEPLOYMENT_TARGET=15.0',
 ];
