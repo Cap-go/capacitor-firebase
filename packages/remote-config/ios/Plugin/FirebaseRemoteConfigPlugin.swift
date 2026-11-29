@@ -36,7 +36,7 @@ public class FirebaseRemoteConfigPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc override public func removeAllListeners(_ call: CAPPluginCall) {
         for (_, savedCall) in self.pluginCallMap {
-            bridge?.releaseCall(savedCall)
+            bridge?.releaseCall(withID: savedCall.callbackId)
         }
         self.pluginCallMap.removeAll()
 
@@ -175,7 +175,7 @@ public class FirebaseRemoteConfigPlugin: CAPPlugin, CAPBridgedPlugin {
 
             let savedCall = self.pluginCallMap[options.callbackId]
             if let savedCall = savedCall {
-                bridge?.releaseCall(savedCall)
+                bridge?.releaseCall(withID: savedCall.callbackId)
             }
             self.pluginCallMap.removeValue(forKey: options.callbackId)
 

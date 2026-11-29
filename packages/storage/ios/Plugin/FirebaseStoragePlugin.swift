@@ -56,7 +56,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
                     self.resolveCall(call, result)
                 }
                 if releaseCall {
-                    self.bridge?.releaseCall(call)
+                    self.bridge?.releaseCall(withID: call.callbackId)
                 }
             })
         } catch {
@@ -141,7 +141,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
                     self.resolveCall(call, result)
                 }
                 if releaseCall {
-                    self.bridge?.releaseCall(call)
+                    self.bridge?.releaseCall(withID: call.callbackId)
                 }
             })
         } catch {
