@@ -27,13 +27,20 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     private let pluginVersion: String = "8.6.2"
 
     public let tag = "FirebasePerformance"
+    public let errorFirebaseNotConfigured = "Firebase is not configured: GoogleService-Info.plist is missing from the app bundle."
     private var implementation: FirebasePerformance?
 
     override public func load() {
-        implementation = FirebasePerformance()
+        let createdImplementation = FirebasePerformance()
+        implementation = createdImplementation.isConfigured ? createdImplementation : nil
     }
 
     @objc func getAttribute(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try GetAttributeOptions(call)
 
@@ -50,6 +57,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getAttributes(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try GetAttributesOptions(call)
 
@@ -66,6 +78,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getMetric(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try GetMetricOptions(call)
 
@@ -82,6 +99,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func incrementMetric(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try IncrementMetricOptions(call)
 
@@ -98,6 +120,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func isEnabled(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         implementation?.isEnabled(completion: { result, error in
             if let error = error {
                 self.rejectCall(call, error)
@@ -108,6 +135,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func putAttribute(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try PutAttributeOptions(call)
 
@@ -124,6 +156,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func putMetric(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try PutMetricOptions(call)
 
@@ -140,10 +177,20 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func record(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         rejectCallAsUnimplemented(call)
     }
 
     @objc func removeAttribute(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try RemoveAttributeOptions(call)
 
@@ -160,6 +207,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func setEnabled(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try SetEnabledOptions(call)
 
@@ -176,6 +228,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func startTrace(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try StartTraceOptions(call)
 
@@ -192,6 +249,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func stopTrace(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try StopTraceOptions(call)
 
@@ -232,6 +294,11 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
     @objc func getPluginVersion(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         call.resolve(["version": pluginVersion])
     }
 }
