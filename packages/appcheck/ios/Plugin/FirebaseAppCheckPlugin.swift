@@ -15,6 +15,8 @@ public class FirebaseAppCheckPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setTokenAutoRefreshEnabled", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+    private let pluginVersion: String = "8.7.0"
+
     public let tag = "FirebaseAppCheck"
     static let eventTokenChanged = "tokenChanged"
     private var implementation: FirebaseAppCheck?

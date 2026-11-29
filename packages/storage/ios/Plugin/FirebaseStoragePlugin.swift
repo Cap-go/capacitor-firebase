@@ -20,6 +20,8 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "useEmulator", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+    private let pluginVersion: String = "8.6.2"
+
     public let tag = "FirebaseStorage"
     private var implementation: FirebaseStorage?
 

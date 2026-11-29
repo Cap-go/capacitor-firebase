@@ -24,6 +24,8 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "stopTrace", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+    private let pluginVersion: String = "8.6.2"
+
     public let tag = "FirebasePerformance"
     private var implementation: FirebasePerformance?
 

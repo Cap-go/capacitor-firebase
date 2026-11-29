@@ -22,6 +22,8 @@ public class FirebaseCrashlyticsPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setUserId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+    private let pluginVersion: String = "8.6.3"
+
     public let tag = "FirebaseCrashlytics"
     private var implementation: FirebaseCrashlytics?
 

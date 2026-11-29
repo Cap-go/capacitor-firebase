@@ -29,6 +29,8 @@ public class FirebaseMessagingPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "unsubscribeFromTopic", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+    private let pluginVersion: String = "8.6.3"
+
     public let tag = "FirebaseMessaging"
     static let eventApnsTokenReceived = "apnsTokenReceived"
     static let eventNotificationActionPerformed = "notificationActionPerformed"
