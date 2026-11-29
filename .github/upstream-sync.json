@@ -1,7 +1,7 @@
 {
   "upstreamRepo": "capawesome-team/capacitor-firebase",
   "upstreamBranch": "main",
-  "lastIntegratedUpstreamSha": "e8336a2b916c7d4a3f824850470bc26d47430869",
-  "recordedAt": "2026-11-27T09:30:00.000Z",
+  "lastIntegratedUpstreamSha": "db9c549a916c7d4a3f824850470bc26d47430869",
+  "recordedAt": "2026-11-29T09:30:00.000Z",
   "note": "Updated by sync-upstream workflow when opening an automated sync pull request."
 }
