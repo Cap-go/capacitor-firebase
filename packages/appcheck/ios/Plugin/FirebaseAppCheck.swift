@@ -6,16 +6,23 @@ import FirebaseAppCheck
 
 @objc public class FirebaseAppCheck: NSObject {
     private weak var plugin: FirebaseAppCheckPlugin?
+    private(set) var isConfigured = true
+    private let errorFirebaseNotConfigured = NSError(
+        domain: "FirebaseAppCheck",
+        code: 0,
+        userInfo: [NSLocalizedDescriptionKey: "Firebase is not configured: GoogleService-Info.plist is missing from the app bundle."]
+    )
 
     init(plugin: FirebaseAppCheckPlugin) {
         self.plugin = plugin
         super.init()
         if FirebaseApp.app() == nil {
-            if FirebaseOptions.defaultOptions() == nil {
+            guard FirebaseOptions.defaultOptions() != nil else {
                 CAPLog.print("[FirebaseAppCheck] Firebase was not configured: GoogleService-Info.plist is missing from the app bundle.")
-            } else {
-                FirebaseApp.configure()
+                isConfigured = false
+                return
             }
+            FirebaseApp.configure()
         }
         NotificationCenter.default.addObserver(
             self,
@@ -26,6 +33,10 @@ import FirebaseAppCheck
     }
 
     @objc public func getToken(_ options: GetTokenOptions, completion: @escaping (_ result: GetTokenResult?, _ error: Error?) -> Void) {
+        guard isConfigured, FirebaseApp.app() != nil else {
+            completion(nil, errorFirebaseNotConfigured)
+            return
+        }
         AppCheck.appCheck().token(forcingRefresh: options.forceRefresh, completion: { appCheckToken, error in
             if let error = error {
                 completion(nil, error)
@@ -42,6 +53,10 @@ import FirebaseAppCheck
     }
 
     @objc public func initialize(_ options: InitializeOptions, completion: @escaping (_ error: Error?) -> Void) {
+        guard isConfigured, FirebaseApp.app() != nil else {
+            completion(errorFirebaseNotConfigured)
+            return
+        }
         if options.debug {
             AppCheck.setAppCheckProviderFactory(AppCheckDebugProviderFactory())
         } else {
@@ -52,6 +67,10 @@ import FirebaseAppCheck
     }
 
     @objc public func setTokenAutoRefreshEnabled(_ options: SetTokenAutoRefreshEnabledOptions, completion: @escaping (_ error: Error?) -> Void) {
+        guard isConfigured, FirebaseApp.app() != nil else {
+            completion(errorFirebaseNotConfigured)
+            return
+        }
         AppCheck.appCheck().isTokenAutoRefreshEnabled = options.enabled
         completion(nil)
     }

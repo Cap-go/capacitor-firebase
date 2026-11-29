@@ -18,11 +18,13 @@ public class FirebaseAppCheckPlugin: CAPPlugin, CAPBridgedPlugin {
     private let pluginVersion: String = "8.7.0"
 
     public let tag = "FirebaseAppCheck"
+    public let errorFirebaseNotConfigured = "Firebase is not configured: GoogleService-Info.plist is missing from the app bundle."
     static let eventTokenChanged = "tokenChanged"
     private var implementation: FirebaseAppCheck?
 
     override public func load() {
-        implementation = FirebaseAppCheck(plugin: self)
+        let createdImplementation = FirebaseAppCheck(plugin: self)
+        implementation = createdImplementation.isConfigured ? createdImplementation : nil
     }
 
     @objc public func notifyTokenChangedListeners(_ event: TokenChangedEvent) {
@@ -30,9 +32,13 @@ public class FirebaseAppCheckPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getToken(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
         let options = GetTokenOptions(call)
 
-        implementation?.getToken(options, completion: { result, error in
+        implementation.getToken(options, completion: { result, error in
             if let error = error {
                 self.rejectCall(call, error)
             } else {
@@ -42,9 +48,13 @@ public class FirebaseAppCheckPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func initialize(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
         let options = InitializeOptions(call)
 
-        implementation?.initialize(options, completion: { error in
+        implementation.initialize(options, completion: { error in
             if let error = error {
                 self.rejectCall(call, error)
             } else {
@@ -54,10 +64,14 @@ public class FirebaseAppCheckPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func setTokenAutoRefreshEnabled(_ call: CAPPluginCall) {
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
         do {
             let options = try SetTokenAutoRefreshEnabledOptions(call)
 
-            implementation?.setTokenAutoRefreshEnabled(options, completion: { error in
+            implementation.setTokenAutoRefreshEnabled(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
