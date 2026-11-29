@@ -26,17 +26,22 @@ import Capacitor
         guard let value = call.options["value"], !(value is NSNull) else {
             throw CustomError.valueMissing
         }
+        let typed: Any?
         switch type {
         case "long", "int":
-            return call.getInt("value")
+            typed = call.getInt("value")
         case "boolean":
-            return call.getBool("value")
+            typed = call.getBool("value")
         case "float":
-            return call.getFloat("value")
+            typed = call.getFloat("value")
         case "double":
-            return call.getDouble("value")
+            typed = call.getDouble("value")
         default:
-            return call.getString("value")
+            typed = call.getString("value")
         }
+        guard typed != nil else {
+            throw CustomError.valueMissing
+        }
+        return typed
     }
 }
