@@ -23,17 +23,24 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
     private let pluginVersion: String = "8.6.2"
 
     public let tag = "FirebaseStorage"
+    public let errorFirebaseNotConfigured = "Firebase is not configured: GoogleService-Info.plist is missing from the app bundle."
     private var implementation: FirebaseStorage?
 
     override public func load() {
-        self.implementation = FirebaseStorage(plugin: self)
+        let createdImplementation = FirebaseStorage(plugin: self)
+        self.implementation = createdImplementation.isConfigured ? createdImplementation : nil
     }
 
-    @objc func deleteFile(_ call: CAPPluginCall) {
+    @objc func deleteFile\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try DeleteFileOptions(call)
 
-            implementation?.deleteFile(options, completion: { error in
+            implementation.deleteFile(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -45,13 +52,18 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func downloadFile(_ call: CAPPluginCall) {
+    @objc func downloadFile\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         call.keepAlive = true
 
         do {
             let options = try DownloadFileOptions(call)
 
-            implementation?.downloadFile(options, completion: { result, error, releaseCall in
+            implementation.downloadFile(options, completion: { result, error, releaseCall in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else if let result = result {
@@ -66,11 +78,16 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func getDownloadUrl(_ call: CAPPluginCall) {
+    @objc func getDownloadUrl\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try GetDownloadUrlOptions(call)
 
-            implementation?.getDownloadUrl(options, completion: { result, error in
+            implementation.getDownloadUrl(options, completion: { result, error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -82,11 +99,16 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func getMetadata(_ call: CAPPluginCall) {
+    @objc func getMetadata\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try GetMetadataOptions(call)
 
-            implementation?.getMetadata(options, completion: { result, error in
+            implementation.getMetadata(options, completion: { result, error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -98,11 +120,16 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func listFiles(_ call: CAPPluginCall) {
+    @objc func listFiles\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try ListFilesOptions(call)
 
-            implementation?.listFiles(options, completion: { result, error in
+            implementation.listFiles(options, completion: { result, error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -114,11 +141,16 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func updateMetadata(_ call: CAPPluginCall) {
+    @objc func updateMetadata\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try UpdateMetadataOptions(call)
 
-            implementation?.updateMetadata(options, completion: { error in
+            implementation.updateMetadata(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -130,13 +162,18 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func uploadFile(_ call: CAPPluginCall) {
+    @objc func uploadFile\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         call.keepAlive = true
 
         do {
             let options = try UploadFileOptions(call)
 
-            implementation?.uploadFile(options, completion: { result, error, releaseCall in
+            implementation.uploadFile(options, completion: { result, error, releaseCall in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else if let result = result {
@@ -151,11 +188,16 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func useEmulator(_ call: CAPPluginCall) {
+    @objc func useEmulator\(_ call: CAPPluginCall\) \{
+        guard let implementation = implementation else {
+            call.reject(errorFirebaseNotConfigured)
+            return
+        }
+
         do {
             let options = try UseEmulatorOptions(call)
 
-            implementation?.useEmulator(options, completion: { error in
+            implementation.useEmulator(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
