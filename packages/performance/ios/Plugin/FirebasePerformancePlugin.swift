@@ -44,7 +44,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try GetAttributeOptions(call)
 
-            try implementation?.getAttribute(options, completion: { result, error in
+            try implementation.getAttribute(options, completion: { result, error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -65,7 +65,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try GetAttributesOptions(call)
 
-            try implementation?.getAttributes(options, completion: { result, error in
+            try implementation.getAttributes(options, completion: { result, error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -86,7 +86,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try GetMetricOptions(call)
 
-            try implementation?.getMetric(options, completion: { result, error in
+            try implementation.getMetric(options, completion: { result, error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -107,7 +107,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try IncrementMetricOptions(call)
 
-            try implementation?.incrementMetric(options, completion: { error in
+            try implementation.incrementMetric(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -125,7 +125,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
 
-        implementation?.isEnabled(completion: { result, error in
+        implementation.isEnabled(completion: { result, error in
             if let error = error {
                 self.rejectCall(call, error)
             } else {
@@ -143,7 +143,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try PutAttributeOptions(call)
 
-            try implementation?.putAttribute(options, completion: { error in
+            try implementation.putAttribute(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -164,7 +164,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try PutMetricOptions(call)
 
-            try implementation?.putMetric(options, completion: { error in
+            try implementation.putMetric(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -194,7 +194,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try RemoveAttributeOptions(call)
 
-            try implementation?.removeAttribute(options, completion: { error in
+            try implementation.removeAttribute(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -215,7 +215,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try SetEnabledOptions(call)
 
-            implementation?.setEnabled(options, completion: { error in
+            implementation.setEnabled(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -236,7 +236,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try StartTraceOptions(call)
 
-            try implementation?.startTrace(options, completion: { error in
+            try implementation.startTrace(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
@@ -257,7 +257,7 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         do {
             let options = try StopTraceOptions(call)
 
-            try implementation?.stopTrace(options, completion: { error in
+            try implementation.stopTrace(options, completion: { error in
                 if let error = error {
                     self.rejectCall(call, error)
                 } else {
