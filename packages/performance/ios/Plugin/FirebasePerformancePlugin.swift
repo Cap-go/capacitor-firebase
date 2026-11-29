@@ -294,11 +294,6 @@ public class FirebasePerformancePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
     @objc func getPluginVersion(_ call: CAPPluginCall) {
-        guard let implementation = implementation else {
-            call.reject(errorFirebaseNotConfigured)
-            return
-        }
-
         call.resolve(["version": pluginVersion])
     }
 }
