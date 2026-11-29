@@ -31,7 +31,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         self.implementation = createdImplementation.isConfigured ? createdImplementation : nil
     }
 
-    @objc func deleteFile\(_ call: CAPPluginCall\) \{
+    @objc func deleteFile(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -52,7 +52,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func downloadFile\(_ call: CAPPluginCall\) \{
+    @objc func downloadFile(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -78,7 +78,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func getDownloadUrl\(_ call: CAPPluginCall\) \{
+    @objc func getDownloadUrl(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -99,7 +99,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func getMetadata\(_ call: CAPPluginCall\) \{
+    @objc func getMetadata(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -120,7 +120,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func listFiles\(_ call: CAPPluginCall\) \{
+    @objc func listFiles(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -141,7 +141,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func updateMetadata\(_ call: CAPPluginCall\) \{
+    @objc func updateMetadata(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -162,7 +162,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func uploadFile\(_ call: CAPPluginCall\) \{
+    @objc func uploadFile(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
@@ -188,7 +188,7 @@ public class FirebaseStoragePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func useEmulator\(_ call: CAPPluginCall\) \{
+    @objc func useEmulator(_ call: CAPPluginCall) {
         guard let implementation = implementation else {
             call.reject(errorFirebaseNotConfigured)
             return
