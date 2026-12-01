@@ -50,11 +50,11 @@
     "check:wiring": "node scripts/check-capacitor-plugin-wiring.mjs"
   },
   "devDependencies": {
-    "@capacitor/android": "next",
-    "@capacitor/cli": "next",
-    "@capacitor/core": "next",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "next",
+    "@capacitor/ios": "^9.0.0",
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/swiftlint-config": "2.0.0",
     "eslint": "^10.0.0",
@@ -67,7 +67,7 @@
     "typescript": "5.9.3"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=9.0.0-beta.0",
+    "@capacitor/core": "^9.0.0",
     "firebase": "^12.6.0"
   },
   "peerDependenciesMeta": {

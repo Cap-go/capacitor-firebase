@@ -10,7 +10,7 @@ let package = Package(
             targets: ["CapgoFirebaseAppCheckPlugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0-beta.0"),
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0"),
         .package(url: "https://github.com/firebase/firebase-ios-sdk.git", .upToNextMajor(from: "12.9.0")),
         .package(name: "google-app-check", url: "https://github.com/google/app-check.git", "11.0.1"..<"12.0.0")
     ],
