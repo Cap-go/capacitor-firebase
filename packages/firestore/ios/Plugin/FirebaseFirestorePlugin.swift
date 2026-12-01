@@ -476,7 +476,13 @@ public class FirebaseFirestorePlugin: CAPPlugin, CAPBridgedPlugin {
 
         let options = RemoveSnapshotListenerOptions(callbackId: callbackId)
 
-        implementation?.removeSnapshotListener(options) {
+        // Local cleanup above always runs; without a configured implementation there is
+        // no native registration left to remove, so resolve right away.
+        guard let implementation = implementation else {
+            call.resolve()
+            return
+        }
+        implementation.removeSnapshotListener(options) {
             call.resolve()
         }
     }
@@ -488,7 +494,13 @@ public class FirebaseFirestorePlugin: CAPPlugin, CAPBridgedPlugin {
         self.pluginCallMap.removeAll()
         self.eventListeners?.removeAllObjects()
 
-        implementation?.removeAllListeners {
+        // Local cleanup above always runs; without a configured implementation (no load())
+        // there are no native registrations, so resolve right away instead of leaving the call pending.
+        guard let implementation = implementation else {
+            call.resolve()
+            return
+        }
+        implementation.removeAllListeners {
             call.resolve()
         }
     }

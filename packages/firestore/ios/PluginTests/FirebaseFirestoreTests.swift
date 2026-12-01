@@ -74,16 +74,30 @@ final class FirebaseFirestorePluginListenerTests: XCTestCase {
         XCTAssertEqual(plugin.removeListenerCalls, 1)
     }
 
-    func testRemoveAllListenersClearsListeners() {
+    func testRemoveSnapshotListenerResolvesWithoutImplementation() {
+        let plugin = RecordingFirebaseFirestorePlugin()
+        let resolved = expectation(description: "removeSnapshotListener resolved")
+        dispatch(plugin, "removeSnapshotListener:", makeCall("remove-snapshot", method: "removeSnapshotListener",
+                                                             options: ["callbackId": "missing"]) { _ in
+            resolved.fulfill()
+        })
+        wait(for: [resolved], timeout: 5)
+    }
+
+    func testRemoveAllListenersClearsListenersAndResolves() {
         let plugin = RecordingFirebaseFirestorePlugin()
         dispatch(plugin, "addListener:", makeCall("listener-1", method: "addListener", options: ["eventName": "snapshot"]))
         dispatch(plugin, "addListener:", makeCall("listener-2", method: "addListener", options: ["eventName": "other"]))
         XCTAssertTrue(plugin.hasListeners("snapshot"))
 
-        // Without Firebase configured (no load(), no GoogleService-Info.plist) the implementation is nil,
-        // so this v9 code never resolves the call; the native cleanup itself runs synchronously.
-        dispatch(plugin, "removeAllListeners:", makeCall("remove-all", method: "removeAllListeners"))
+        // Without Firebase configured (no load(), no GoogleService-Info.plist) the implementation is nil.
+        // The call must still resolve after the local cleanup.
+        let resolved = expectation(description: "removeAllListeners resolved")
+        dispatch(plugin, "removeAllListeners:", makeCall("remove-all", method: "removeAllListeners") { _ in
+            resolved.fulfill()
+        })
 
+        wait(for: [resolved], timeout: 5)
         XCTAssertEqual(plugin.removeAllListenersCalls, 1)
         XCTAssertFalse(plugin.hasListeners("snapshot"))
         XCTAssertFalse(plugin.hasListeners("other"))
