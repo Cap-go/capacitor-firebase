@@ -20,6 +20,7 @@ import app.capgo.capacitor.firebase.storage.interfaces.EmptyResultCallback;
 import app.capgo.capacitor.firebase.storage.interfaces.NonEmptyEventCallback;
 import app.capgo.capacitor.firebase.storage.interfaces.NonEmptyResultCallback;
 import app.capgo.capacitor.firebase.storage.interfaces.Result;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -28,6 +29,8 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 @CapacitorPlugin(name = "FirebaseStorage")
 public class FirebaseStoragePlugin extends Plugin {
+
+    private final String pluginVersion = "8.6.3";
 
     public static final String TAG = "FirebaseStorage";
 
@@ -249,6 +252,17 @@ public class FirebaseStoragePlugin extends Plugin {
             call.resolve();
         } else {
             call.resolve(result.toJSObject());
+        }
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
         }
     }
 }

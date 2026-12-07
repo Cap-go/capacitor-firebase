@@ -17,7 +17,7 @@ public class FirebaseAppPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
-    private let pluginVersion = "8.6.2"
+    private let pluginVersion: String = "8.6.4"
     public static let tag = "FirebaseApp"
 
     private var implementation: FirebaseApp?

@@ -543,6 +543,7 @@ To use the default app, leave `appName` out.
 * [`updateDocument(...)`](#updatedocument)
 * [`useEmulator(...)`](#useemulator)
 * [`writeBatch(...)`](#writebatch)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -938,6 +939,21 @@ Execute multiple write operations as a single batch.
 --------------------
 
 
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<GetPluginVersionResult>
+```
+
+Get the version of this plugin.
+
+**Returns:** <code>Promise&lt;<a href="#getpluginversionresult">GetPluginVersionResult</a>&gt;</code>
+
+**Since:** 8.6.3
+
+--------------------
+
+
 ### Interfaces
 
 
@@ -1233,6 +1249,13 @@ Execute multiple write operations as a single batch.
 | Prop        | Type                 | Description                                                                | Default            | Since |
 | ----------- | -------------------- | -------------------------------------------------------------------------- | ------------------ | ----- |
 | **`merge`** | <code>boolean</code> | Whether a merge should be performed or the document should be overwritten. | <code>false</code> | 7.3.0 |
+
+
+#### GetPluginVersionResult
+
+| Prop          | Type                | Description                          | Since |
+| ------------- | ------------------- | ------------------------------------ | ----- |
+| **`version`** | <code>string</code> | The semantic version of this plugin. | 8.6.3 |
 
 
 ### Type Aliases

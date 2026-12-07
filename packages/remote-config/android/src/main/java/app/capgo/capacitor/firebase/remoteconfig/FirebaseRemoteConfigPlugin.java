@@ -20,6 +20,7 @@ import app.capgo.capacitor.firebase.remoteconfig.classes.results.GetStringResult
 import app.capgo.capacitor.firebase.remoteconfig.interfaces.EmptyResultCallback;
 import app.capgo.capacitor.firebase.remoteconfig.interfaces.NonEmptyResultCallback;
 import app.capgo.capacitor.firebase.remoteconfig.interfaces.Result;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -31,6 +32,8 @@ import java.util.Map;
 
 @CapacitorPlugin(name = "FirebaseRemoteConfig")
 public class FirebaseRemoteConfigPlugin extends Plugin {
+
+    private final String pluginVersion = "8.6.3";
 
     public static final String TAG = "FirebaseRemoteConfig";
 
@@ -389,6 +392,17 @@ public class FirebaseRemoteConfigPlugin extends Plugin {
             call.resolve();
         } else {
             call.resolve(result.toJSObject());
+        }
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
         }
     }
 }
