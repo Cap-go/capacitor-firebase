@@ -20,13 +20,19 @@ import FirebaseCore
     }
 
     @objc public func getName(completion: @escaping (_ result: GetNameResult?, _ error: Error?) -> Void) {
-        let name = FirebaseCore.FirebaseApp.app()?.name ?? ""
-        completion(GetNameResult(name: name), nil)
+        guard let app = FirebaseCore.FirebaseApp.app() else {
+            completion(nil, CustomError.firebaseNotConfigured)
+            return
+        }
+        completion(GetNameResult(name: app.name), nil)
     }
 
     @objc public func getOptions(completion: @escaping (_ result: GetOptionsResult?, _ error: Error?) -> Void) {
-        let options = FirebaseCore.FirebaseApp.app()?.options
-        completion(GetOptionsResult(options: options), nil)
+        guard let app = FirebaseCore.FirebaseApp.app() else {
+            completion(nil, CustomError.firebaseNotConfigured)
+            return
+        }
+        completion(GetOptionsResult(options: app.options), nil)
     }
 
     @objc public func initializeApp(_ options: InitializeAppOptions, completion: @escaping (_ error: Error?) -> Void) {
