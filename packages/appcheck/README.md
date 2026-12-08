@@ -65,7 +65,7 @@ Make sure that the private key (\*.p8) you upload to Firebase has `DeviceCheck` 
 
 #### Swift Package Manager
 
-Add the following to your `capacitor.config.json` (or `capacitor.config.ts`) to avoid a [SwiftPM package identity collision](https://github.com/capawesome-team/capacitor-firebase/issues/959):
+Add the following to your `capacitor.config.json` (or `capacitor.config.ts`) to avoid a SwiftPM package identity collision:
 
 ```json
 {

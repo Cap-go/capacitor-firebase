@@ -38,7 +38,7 @@
 
    Run [`npx cap update`](https://capacitorjs.com/docs/cli/update) to update the native plugins and dependencies.
 
-1. If you are using **Swift Package Manager** for your iOS project, no additional configuration is needed for the package dependencies. The `Google` package trait is enabled by default and includes the GoogleSignIn dependencies. See [Package traits](https://github.com/capawesome-team/capacitor-firebase/tree/main/packages/authentication#package-traits) if you want to exclude them.
+1. If you are using **Swift Package Manager** for your iOS project, no additional configuration is needed for the package dependencies. The `Google` package trait is enabled by default and includes the GoogleSignIn dependencies. See [Package traits](https://github.com/cap-go/capacitor-firebase/tree/main/packages/authentication#package-traits) if you want to exclude them.
 1. If you are using **CocoaPods** for your iOS project, add the following post install script to your `Podfile` (usually `ios/App/Podfile`) to disable code signing for bundles:
    ```ruby
    post_install do |installer|
@@ -66,7 +66,7 @@
    1. Make sure that all OAuth clients of your project are linked to an app. The **Google Identity for iOS** section of the App Check page shows a message if a client is not linked.
    1. In Xcode, add the **App Attest** capability to your app and set the App Attest environment in your `.entitlements` file to `production`.
    1. Add the `GIDClientID` key to your `Info.plist` file (usually `ios/App/App/Info.plist`) with the value of the `CLIENT_ID` key from your `GoogleService-Info.plist` file.
-   1. Set the `useAppCheckForGoogleSignIn` [configuration](https://github.com/capawesome-team/capacitor-firebase/tree/main/packages/authentication#configuration) option to `true`.
+   1. Set the `useAppCheckForGoogleSignIn` [configuration](https://github.com/cap-go/capacitor-firebase/tree/main/packages/authentication#configuration) option to `true`.
 
    On the iOS simulator, the plugin uses the App Check debug provider instead of App Attest. The debug token is logged to the Xcode console and must be registered in the Firebase console (**Manage debug tokens**). See [Use App Check with the debug provider](https://developers.google.com/identity/sign-in/ios/appcheck/debug-provider) for more information.
 
