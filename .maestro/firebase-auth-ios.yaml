@@ -11,3 +11,4 @@ appId: app.capgo.firebase.auth.maestro
     timeout: 30000
 - assertNotVisible:
     text: "getCurrentUser rejected.*"
+- takeScreenshot: firebase-auth-ios-result

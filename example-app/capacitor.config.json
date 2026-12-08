@@ -5,7 +5,14 @@
   "plugins": {
     "FirebaseAuthentication": {
       "skipNativeAuth": false,
-      "providers": ["google.com"]
+      "providers": [
+        "google.com"
+      ]
     }
+  },
+  "ios": {
+    "includePlugins": [
+      "@capgo/capacitor-firebase-authentication"
+    ]
   }
 }

@@ -5,9 +5,13 @@
     "": {
       "name": "capacitor-firebase-authentication-maestro-example",
       "dependencies": {
+        "@capacitor/android": "8.0.0",
         "@capacitor/core": "8.0.0",
         "@capacitor/ios": "8.0.0",
+        "@capgo/capacitor-firebase-app-check": "file:../packages/appcheck",
         "@capgo/capacitor-firebase-authentication": "file:../packages/authentication",
+        "@capgo/capacitor-firebase-messaging": "file:../packages/messaging",
+        "@capgo/capacitor-firebase-performance": "file:../packages/performance",
       },
       "devDependencies": {
         "@capacitor/cli": "8.0.0",
@@ -29,7 +33,13 @@
 
     "@capacitor/ios": ["@capacitor/ios@8.0.0", "", { "peerDependencies": { "@capacitor/core": "^8.0.0" } }, "sha512-gwSn6X4uHYNHlM8zZmVmM1zjEhexxbHpPSSnH1DZkp8o3zdK/RmH8tmDma+3zPZrhhTSrMC7sT24dKTOvV8www=="],
 
+    "@capgo/capacitor-firebase-app-check": ["@capgo/capacitor-firebase-app-check@file:../packages/appcheck", { "devDependencies": { "@capacitor/android": "8.0.0", "@capacitor/cli": "8.0.0", "@capacitor/core": "8.0.0", "@capacitor/docgen": "^0.3.1", "@capacitor/ios": "8.0.0", "@ionic/eslint-config": "0.4.0", "eslint": "8.57.0", "firebase": "12.6.0", "prettier-plugin-java": "2.6.7", "rimraf": "6.1.2", "swiftlint": "2.0.0", "typescript": "5.9.3" }, "peerDependencies": { "@capacitor/core": ">=8.0.0", "firebase": "^12.6.0" }, "optionalPeers": ["firebase"] }],
+
     "@capgo/capacitor-firebase-authentication": ["@capgo/capacitor-firebase-authentication@file:../packages/authentication", { "devDependencies": { "@capacitor/android": "8.0.0", "@capacitor/cli": "8.0.0", "@capacitor/core": "8.0.0", "@capacitor/docgen": "^0.3.1", "@capacitor/ios": "8.0.0", "@ionic/eslint-config": "0.4.0", "eslint": "8.57.0", "firebase": "12.6.0", "prettier": "3.4.2", "prettier-plugin-java": "2.6.7", "rimraf": "6.1.2", "swiftlint": "2.0.0", "typescript": "5.9.3" }, "peerDependencies": { "@capacitor/core": ">=8.0.0", "firebase": "^12.6.0" }, "optionalPeers": ["firebase"] }],
+
+    "@capgo/capacitor-firebase-messaging": ["@capgo/capacitor-firebase-messaging@file:../packages/messaging", { "devDependencies": { "@capacitor/android": "8.0.0", "@capacitor/cli": "8.0.0", "@capacitor/core": "8.0.0", "@capacitor/docgen": "^0.3.1", "@capacitor/ios": "8.0.0", "@ionic/eslint-config": "0.4.0", "eslint": "8.57.0", "firebase": "12.6.0", "prettier": "3.4.2", "prettier-plugin-java": "2.6.7", "rimraf": "6.1.2", "swiftlint": "2.0.0", "typescript": "5.9.3" }, "peerDependencies": { "@capacitor/core": ">=8.0.0", "firebase": "^12.6.0" }, "optionalPeers": ["firebase"] }],
+
+    "@capgo/capacitor-firebase-performance": ["@capgo/capacitor-firebase-performance@file:../packages/performance", { "devDependencies": { "@capacitor/android": "8.0.0", "@capacitor/cli": "8.0.0", "@capacitor/core": "8.0.0", "@capacitor/docgen": "^0.3.1", "@capacitor/ios": "8.0.0", "@ionic/eslint-config": "0.4.0", "eslint": "8.57.0", "firebase": "12.6.0", "prettier": "3.4.2", "prettier-plugin-java": "2.6.7", "rimraf": "6.1.2", "swiftlint": "2.0.0", "typescript": "5.9.3" }, "peerDependencies": { "@capacitor/core": ">=8.0.0", "firebase": "^12.6.0" }, "optionalPeers": ["firebase"] }],
 
     "@chevrotain/cst-dts-gen": ["@chevrotain/cst-dts-gen@11.0.3", "", { "dependencies": { "@chevrotain/gast": "11.0.3", "@chevrotain/types": "11.0.3", "lodash-es": "4.17.21" } }, "sha512-BvIKpRLeS/8UbfxXxgC33xOumsacaeCKAjAeLyOn7Pcp95HiRbrpl14S+9vaZLolnbssPIUuiUd8IvgkRyt6NQ=="],
 

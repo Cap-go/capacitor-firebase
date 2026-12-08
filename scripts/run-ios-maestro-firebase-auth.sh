@@ -34,7 +34,13 @@ console_pid=""
 cleanup() {
   if [ -n "$console_pid" ]; then kill "$console_pid" 2>/dev/null || true; fi
   xcrun simctl terminate "$udid" "$bundle_id" >/dev/null 2>&1 || true
-  if [ -n "${MAESTRO_LOG_DIR:-}" ] && [ -f "$log" ]; then mkdir -p "$MAESTRO_LOG_DIR" && cp "$log" "$MAESTRO_LOG_DIR/"; fi
+  if [ -n "${MAESTRO_LOG_DIR:-}" ]; then
+    mkdir -p "$MAESTRO_LOG_DIR"
+    if [ -f "$log" ]; then cp "$log" "$MAESTRO_LOG_DIR/"; fi
+    # takeScreenshot in the flow writes into the Maestro test output directory.
+    shot="$(find "$work" -name 'firebase-auth-ios-result.png' | head -1)"
+    if [ -n "$shot" ]; then cp "$shot" "$MAESTRO_LOG_DIR/ios-$variant.png"; fi
+  fi
   rm -rf "$work"
 }
 trap cleanup EXIT
@@ -59,7 +65,7 @@ xcrun simctl install "$udid" "$work/App.app"
 xcrun simctl launch --console-pty --terminate-running-process "$udid" "$bundle_id" > "$log" 2>&1 &
 console_pid=$!
 
-maestro --device "$udid" test "$repo_root/.maestro/firebase-auth-ios.yaml"
+maestro --device "$udid" test --test-output-dir "$work/maestro-out" "$repo_root/.maestro/firebase-auth-ios.yaml"
 
 wait_for() {
   local pattern="$1" seconds="$2"
