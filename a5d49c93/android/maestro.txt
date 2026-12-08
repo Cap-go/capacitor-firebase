@@ -1,0 +1,65 @@
+sha=a5d49c937d371da1af868acd025267dc92294149 dirty=1
+device=sdk_gphone64_arm64 api=36
+Performing Streamed Install
+Success
+Running on tori_fb38_api36
+ > Flow firebase-android
+Launch app "app.capgo.firebase.auth.maestro" with clear state... COMPLETED
+Assert that "Run App Check" is visible... COMPLETED
+Tap on "Run App Check"... COMPLETED
+Assert that "appcheck.done.*" is visible... COMPLETED
+Assert that "appcheck.initialize resolved null" is visible... COMPLETED
+Assert that "appcheck.getToken (resolved|rejected).*" is visible... COMPLETED
+Take screenshot android-appcheck... COMPLETED
+Tap on "Run Messaging"... COMPLETED
+Assert that "messaging.done" is visible... COMPLETED
+Assert that "messaging.checkPermissions resolved \{"receive":"(prompt|prompt-with-rationale|denied|granted)"\}" is visible... COMPLETED
+Assert that "messaging.createChannel resolved null" is visible... COMPLETED
+Assert that "messaging.channelFound true" is visible... COMPLETED
+Assert that "messaging.subscribeToTopic.missing rejected .*topic must be provided." is visible... COMPLETED
+Take screenshot android-messaging... COMPLETED
+Tap on "Run Performance"... COMPLETED
+Assert that "performance.done" is visible... COMPLETED
+Assert that "performance.startTrace resolved null" is visible... COMPLETED
+Assert that "performance.putMetric resolved null" is visible... COMPLETED
+Assert that "performance.getMetric resolved \{"value":3000000000\}" is visible... COMPLETED
+Assert that "performance.putMetric.missingNum rejected .*num must be provided." is visible... COMPLETED
+Assert that "performance.stopTrace resolved null" is visible... COMPLETED
+Assert that "performance.stopTrace.again rejected .*" is visible... COMPLETED
+Take screenshot android-performance... COMPLETED
+Enable airplane mode... COMPLETED
+Tap on "Run Auth network"... COMPLETED
+Assert that "auth.network.done" is visible... COMPLETED
+Assert that "auth.signIn.offline rejected auth/network-request-failed .*" is visible... COMPLETED
+Take screenshot android-auth-network... COMPLETED
+Disable airplane mode... COMPLETED
+Tap on "Run Auth errors"... COMPLETED
+Assert that "auth.done" is visible... COMPLETED
+Assert that "auth.signIn.placeholderKey rejected .*API key not valid.*" is visible... COMPLETED
+Assert that "auth.useEmulator.9099 resolved null" is visible... COMPLETED
+Assert that "auth.signIn.badCredential rejected auth/(user-not-found|invalid-credential|wrong-password) .*" is visible... COMPLETED
+Take screenshot android-auth-errors... COMPLETED
+12-08 14:43:43.532 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 7 - Msg: [maestro] getCurrentUser resolved {"user":null}
+12-08 14:43:45.547 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] appcheck.initialize resolved null
+12-08 14:43:46.287 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] appcheck.getToken rejected NO_CODE Error returned from API. code: 400 body: API key not valid. Please pass a valid API key.
+12-08 14:43:46.287 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] appcheck.done no-token
+12-08 14:43:48.066 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] messaging.checkPermissions resolved {"receive":"granted"}
+12-08 14:43:48.070 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] messaging.createChannel resolved null
+12-08 14:43:48.074 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] messaging.listChannels resolved {"channels":[{"id":"maestro","name":"Maestro","description":"Maestro e2e channel","importance":4,"visibility":-1000,"sound":"content://settings/system/notification_sound","vibration":false,"lights":false,"lightColor":"#000000"}]}
+12-08 14:43:48.074 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] messaging.channelFound true
+12-08 14:43:48.096 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] messaging.subscribeToTopic.missing rejected NO_CODE topic must be provided.
+12-08 14:43:48.096 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] messaging.done
+12-08 14:43:50.464 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.startTrace resolved null
+12-08 14:43:50.466 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.putMetric resolved null
+12-08 14:43:50.469 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.getMetric resolved {"value":3000000000}
+12-08 14:43:50.475 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.putMetric.missingNum rejected NO_CODE num must be provided.
+12-08 14:43:50.494 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.stopTrace resolved null
+12-08 14:43:50.496 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.stopTrace.again rejected NO_CODE No trace was found with the provided traceName.
+12-08 14:43:50.496 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] performance.done
+12-08 14:43:53.267 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] auth.signIn.offline rejected auth/network-request-failed A network error (such as timeout, interrupted connection or unreachable host) has occurred.
+12-08 14:43:53.267 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] auth.network.done
+12-08 14:43:56.132 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] auth.signIn.placeholderKey rejected NO_CODE An internal error has occurred. [ API key not valid. Please pass a valid API key. ]
+12-08 14:43:56.133 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] auth.useEmulator.9099 resolved null
+12-08 14:43:56.155 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] auth.signIn.badCredential rejected auth/user-not-found There is no user record corresponding to this identifier. The user may have been deleted.
+12-08 14:43:56.155 I/Capacitor/Console( 7578): File: https://localhost/app.js - Line 44 - Msg: [maestro] auth.done
+PASS (android)

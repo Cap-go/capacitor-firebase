@@ -1,0 +1,64 @@
+git rev-parse HEAD: a5d49c937d371da1af868acd025267dc92294149
+dirty=0 start=2026-12-08 14:39:37 UTC
+Xcode 27.2
+2.12.1
+ios build rc=0 app=/Users/user304822/tori-tests/capacitor-firebase/dd/Build/Products/Debug-iphonesimulator/App.app
+** BUILD SUCCEEDED **
+udid=B7B43C9B-811F-4DE9-880B-2AD9BC659237
+ios maestro default rc=0
+Assert that "getCurrentUser resolved \{"user":null\}" is visible... COMPLETED
+Assert that "getCurrentUser rejected.*" is not visible... COMPLETED
+Take screenshot firebase-auth-ios-result... COMPLETED
+no App Check for Google Sign-In line (default false)
+PASS (default)
+ios maestro app-check rc=0
+Assert that "getCurrentUser resolved \{"user":null\}" is visible... COMPLETED
+Assert that "getCurrentUser rejected.*" is not visible... COMPLETED
+Take screenshot firebase-auth-ios-result... COMPLETED
+[FirebaseAuthentication] Failed to configure App Check for Google Sign-In: The operation couldn’t be completed. The server responded with an error: 
+PASS (app-check)
+sim deleted
+android apk build rc=0
+8974a33b770f3622d5b64d4f6be442225c62daebe5df8135b909fbfc53310001  example-app/android/app/build/outputs/apk/debug/app-debug.apk
+dirty after builds=1
+android maestro rc=0
+sha=a5d49c937d371da1af868acd025267dc92294149 dirty=1
+device=sdk_gphone64_arm64 api=36
+Launch app "app.capgo.firebase.auth.maestro" with clear state... COMPLETED
+Assert that "Run App Check" is visible... COMPLETED
+Tap on "Run App Check"... COMPLETED
+Assert that "appcheck.done.*" is visible... COMPLETED
+Assert that "appcheck.initialize resolved null" is visible... COMPLETED
+Assert that "appcheck.getToken (resolved|rejected).*" is visible... COMPLETED
+Take screenshot android-appcheck... COMPLETED
+Tap on "Run Messaging"... COMPLETED
+Assert that "messaging.done" is visible... COMPLETED
+Assert that "messaging.checkPermissions resolved \{"receive":"(prompt|prompt-with-rationale|denied|granted)"\}" is visible... COMPLETED
+Assert that "messaging.createChannel resolved null" is visible... COMPLETED
+Assert that "messaging.channelFound true" is visible... COMPLETED
+Assert that "messaging.subscribeToTopic.missing rejected .*topic must be provided." is visible... COMPLETED
+Take screenshot android-messaging... COMPLETED
+Tap on "Run Performance"... COMPLETED
+Assert that "performance.done" is visible... COMPLETED
+Assert that "performance.startTrace resolved null" is visible... COMPLETED
+Assert that "performance.putMetric resolved null" is visible... COMPLETED
+Assert that "performance.getMetric resolved \{"value":3000000000\}" is visible... COMPLETED
+Assert that "performance.putMetric.missingNum rejected .*num must be provided." is visible... COMPLETED
+Assert that "performance.stopTrace resolved null" is visible... COMPLETED
+Assert that "performance.stopTrace.again rejected .*" is visible... COMPLETED
+Take screenshot android-performance... COMPLETED
+Enable airplane mode... COMPLETED
+Tap on "Run Auth network"... COMPLETED
+Assert that "auth.network.done" is visible... COMPLETED
+Assert that "auth.signIn.offline rejected auth/network-request-failed .*" is visible... COMPLETED
+Take screenshot android-auth-network... COMPLETED
+Disable airplane mode... COMPLETED
+Tap on "Run Auth errors"... COMPLETED
+Assert that "auth.done" is visible... COMPLETED
+Assert that "auth.signIn.placeholderKey rejected .*API key not valid.*" is visible... COMPLETED
+Assert that "auth.useEmulator.9099 resolved null" is visible... COMPLETED
+Assert that "auth.signIn.badCredential rejected auth/(user-not-found|invalid-credential|wrong-password) .*" is visible... COMPLETED
+Take screenshot android-auth-errors... COMPLETED
+PASS (android)
+end=2026-12-08 14:43:57 UTC
+DONE

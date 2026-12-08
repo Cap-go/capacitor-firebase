@@ -1,0 +1,8 @@
+capacitor.config.json FirebaseAuthentication={"skipNativeAuth":false,"providers":["google.com"]}
+Running on tori-fb38-proof - iOS 27.0 - B7B43C9B-811F-4DE9-880B-2AD9BC659237
+ > Flow firebase-auth-ios
+Assert that "getCurrentUser resolved \{"user":null\}" is visible... COMPLETED
+Assert that "getCurrentUser rejected.*" is not visible... COMPLETED
+Take screenshot firebase-auth-ios-result... COMPLETED
+no App Check for Google Sign-In line (default false)
+PASS (default)

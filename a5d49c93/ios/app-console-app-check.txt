@@ -1,0 +1,22 @@
+2026-12-08 14:42:38.463 App[88710:40702805] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Volumes/Macintosh_HD/Users/user304822/Library/Developer/CoreSimulator/Devices/B7B43C9B-811F-4DE9-880B-2AD9BC659237/data/Containers/Data/Application/51943D04-A1C3-40C4-8718-89540D9533DF/Library/Cookies/app.capgo.firebase.auth.maestro.binarycookies
+2026-12-08 14:42:38.706 App[88710:40702805] <Warning> [AppCheckCore][I-GAC004001] App Check debug token: 'E0B0876C-0EE3-43C5-B96E-72213FDF2638'.
+⚡️  Loading app at capacitor://localhost...
+[ FirebaseAuthentication ]  noUserSignedIn
+⚡️  JS Eval error A JavaScript exception occurred
+⚡️  To Native ->  FirebaseAuthentication getCurrentUser 1042951
+⚡️  WebView loaded
+⚡️  TO JS {"user":null}
+⚡️  [log] - [maestro] getCurrentUser resolved {"user":null}
+[FirebaseAuthentication] Failed to configure App Check for Google Sign-In: The operation couldn’t be completed. The server responded with an error: 
+ - URL: https://firebaseappcheck.googleapis.com/v1/oauthClients/123456789012-capgomaestroplaceholder.apps.googleusercontent.com:exchangeDebugToken 
+ - HTTP status code: 404 
+ - Response body: {
+  "error": {
+    "code": 404,
+    "message": "com.google.firebase.appcheck.oauthclientdata.OauthLinkNotFoundException: The given OAuth client ID either does not exist or is not linked to a Firebase App: 123456789012-capgomaestroplaceholder.apps.googleusercontent.com Code: NOT_FOUND",
+    "status": "NOT_FOUND"
+  }
+}
+
+objc[88710]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VwXCdI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardHome.axbundle/SpringBoardHome (0x22ec0ef50) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VwXCdI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x13e1b4438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[88710]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VwXCdI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x13e038310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VwXCdI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x13e3e8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
