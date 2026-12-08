@@ -73,7 +73,7 @@ Add the following to your `capacitor.config.json` (or `capacitor.config.ts`) to 
     "ios": {
       "spm": {
         "packageOptions": {
-          "@capgo/capacitor-firebase-appcheck": {
+          "@capgo/capacitor-firebase-app-check": {
             "symlink": true
           }
         }
