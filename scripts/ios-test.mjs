@@ -6,68 +6,20 @@
 // Speed notes for CI:
 // - Pin arm64 only (ONLY_ACTIVE_ARCH) so xcodebuild does not also compile x86_64.
 // - Disable the compiler index store; it is unused in this smoke test and adds compile time.
-// - Reuse IOS_TEST_UDID when set, otherwise prefer an already-booted iPhone, else the newest one.
+// - Compile Swift in whole-module mode and skip debug symbols / clang module debug info: a clean
+//   build has no incremental benefit from per-file batches (about 20% less CPU on authentication).
+// - Reuse IOS_TEST_UDID when set, otherwise prefer an already-booted iPhone (CI boots one early
+//   in scripts/ios-prewarm-simulator.mjs), else the newest one.
 // - Simulator signing is skipped (CODE_SIGNING_ALLOWED=NO).
 // - IPHONEOS_DEPLOYMENT_TARGET=15.0 so older pod targets still compile on Xcode 27.
 // IOS_TEST_DERIVED_DATA optionally sets xcodebuild's -derivedDataPath.
 import { spawnSync } from 'node:child_process';
+import { pickSimulator } from './ios-simulator.mjs';
 
 const run = (cmd, args, options = {}) =>
   spawnSync(cmd, args, { stdio: 'inherit', ...options });
 
 const elapsed = started => `${((Date.now() - started) / 1000).toFixed(1)}s`;
-
-const listAvailablePhones = () => {
-  const listed = spawnSync(
-    'xcrun',
-    ['simctl', 'list', 'devices', 'available', '-j'],
-    { encoding: 'utf8' },
-  );
-  if (listed.status !== 0) {
-    throw new Error(`simctl list failed: ${listed.stderr}`);
-  }
-  const devices = JSON.parse(listed.stdout).devices;
-  const version = runtime =>
-    runtime
-      .replace(/^.*iOS-/, '')
-      .split('-')
-      .map(Number);
-  const compare = (a, b) => {
-    for (let i = 0; i < Math.max(a.length, b.length); i++) {
-      if ((a[i] ?? 0) !== (b[i] ?? 0)) {
-        return (b[i] ?? 0) - (a[i] ?? 0);
-      }
-    }
-    return 0;
-  };
-  const runtimes = Object.keys(devices)
-    .filter(key => key.includes('SimRuntime.iOS-'))
-    .sort((a, b) => compare(version(a), version(b)));
-  const phones = [];
-  for (const runtime of runtimes) {
-    for (const device of devices[runtime]) {
-      if (device.isAvailable && device.name.startsWith('iPhone')) {
-        phones.push(device);
-      }
-    }
-  }
-  return phones;
-};
-
-const pickSimulator = () => {
-  if (process.env.IOS_TEST_UDID) {
-    return process.env.IOS_TEST_UDID;
-  }
-  const phones = listAvailablePhones();
-  const booted = phones.find(device => device.state === 'Booted');
-  if (booted) {
-    return booted.udid;
-  }
-  if (phones[0]) {
-    return phones[0].udid;
-  }
-  throw new Error('No available iPhone simulator found');
-};
 
 const started = Date.now();
 const udid = pickSimulator();
@@ -99,6 +51,9 @@ const args = [
   'NO',
   'ONLY_ACTIVE_ARCH=YES',
   'COMPILER_INDEX_STORE_ENABLE=NO',
+  'GCC_GENERATE_DEBUGGING_SYMBOLS=NO',
+  'CLANG_ENABLE_MODULE_DEBUGGING=NO',
+  'SWIFT_COMPILATION_MODE=wholemodule',
   'CODE_SIGNING_ALLOWED=NO',
   'IPHONEOS_DEPLOYMENT_TARGET=15.0',
 ];
