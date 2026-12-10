@@ -38,7 +38,7 @@ public class FirebaseFirestorePlugin: CAPPlugin, CAPBridgedPlugin {
     public let errorCallbackIdMissing = "callbackId must be provided."
     public let errorImplementationMissing = "implementation is not initialized."
     private var implementation: FirebaseFirestore?
-    private let pluginVersion: String = "9.0.0-beta.0"
+    private let pluginVersion: String = "9.0.0-beta.1"
     private var pluginCallMap: [String: CAPPluginCall] = [:]
 
     @objc func getPluginVersion(_ call: CAPPluginCall) {
