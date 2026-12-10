@@ -1,6 +1,6 @@
 {
   "name": "@capgo/capacitor-firebase-crashlytics",
-  "version": "9.0.0-beta.0",
+  "version": "9.0.0-beta.1",
   "description": "Capacitor plugin for Firebase Crashlytics.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
