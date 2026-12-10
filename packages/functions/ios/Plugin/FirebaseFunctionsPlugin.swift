@@ -16,7 +16,7 @@ public class FirebaseFunctionsPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
-    private let pluginVersion: String = "9.0.0-beta.0"
+    private let pluginVersion: String = "9.0.0-beta.1"
     public let tag = "FirebaseFunctions"
     public let errorNameMissing = "name must be provided."
     public let errorHostMissing = "host must be provided."
