@@ -31,7 +31,7 @@ import org.json.JSONObject;
 )
 public class FirebaseMessagingPlugin extends Plugin {
 
-    private final String pluginVersion = "9.0.0-beta.0";
+    private final String pluginVersion = "9.0.0-beta.1";
 
     public static final String PUSH_NOTIFICATIONS = "receive";
 
