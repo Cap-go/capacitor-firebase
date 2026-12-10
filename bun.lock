@@ -20,13 +20,13 @@
     },
     "packages/analytics": {
       "name": "@capgo/capacitor-firebase-analytics",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -38,7 +38,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -47,13 +47,13 @@
     },
     "packages/app": {
       "name": "@capgo/capacitor-firebase-app",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -65,7 +65,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -74,13 +74,13 @@
     },
     "packages/appcheck": {
       "name": "@capgo/capacitor-firebase-app-check",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "@ionic/swiftlint-config": "2.0.0",
         "eslint": "^10.0.0",
@@ -93,7 +93,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -102,13 +102,13 @@
     },
     "packages/authentication": {
       "name": "@capgo/capacitor-firebase-authentication",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -120,7 +120,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -129,13 +129,13 @@
     },
     "packages/crashlytics": {
       "name": "@capgo/capacitor-firebase-crashlytics",
-      "version": "8.3.2",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -147,7 +147,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "*",
       },
       "optionalPeers": [
@@ -156,13 +156,13 @@
     },
     "packages/firestore": {
       "name": "@capgo/capacitor-firebase-firestore",
-      "version": "8.3.2",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -174,7 +174,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -183,13 +183,13 @@
     },
     "packages/functions": {
       "name": "@capgo/capacitor-firebase-functions",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -201,7 +201,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -210,13 +210,13 @@
     },
     "packages/messaging": {
       "name": "@capgo/capacitor-firebase-messaging",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -228,7 +228,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -237,13 +237,13 @@
     },
     "packages/performance": {
       "name": "@capgo/capacitor-firebase-performance",
-      "version": "8.3.1",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -255,7 +255,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -264,13 +264,13 @@
     },
     "packages/remote-config": {
       "name": "@capgo/capacitor-firebase-remote-config",
-      "version": "8.3.2",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -282,7 +282,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -291,13 +291,13 @@
     },
     "packages/storage": {
       "name": "@capgo/capacitor-firebase-storage",
-      "version": "8.3.2",
+      "version": "9.0.0-beta.0",
       "devDependencies": {
-        "@capacitor/android": "next",
-        "@capacitor/cli": "next",
-        "@capacitor/core": "next",
+        "@capacitor/android": "^9.0.0",
+        "@capacitor/cli": "^9.0.0",
+        "@capacitor/core": "^9.0.0",
         "@capacitor/docgen": "^0.3.1",
-        "@capacitor/ios": "next",
+        "@capacitor/ios": "^9.0.0",
         "@ionic/eslint-config": "^0.5.0",
         "eslint": "^10.0.0",
         "firebase": "12.6.0",
@@ -309,7 +309,7 @@
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@capacitor/core": ">=9.0.0-beta.0",
+        "@capacitor/core": "^9.0.0",
         "firebase": "^12.6.0",
       },
       "optionalPeers": [
@@ -328,15 +328,15 @@
 
     "@cacheable/utils": ["@cacheable/utils@2.5.0", "", { "dependencies": { "hashery": "^1.5.1", "keyv": "^5.6.0" } }, "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA=="],
 
-    "@capacitor/android": ["@capacitor/android@9.0.0-rc.0", "", { "peerDependencies": { "@capacitor/core": "^9.0.0-rc.0" } }, "sha512-3QrXle1yhuU4zOJEt65iV4x/DaTsp5bI34XhXKftkTPTOsfxN3ARSJazPxOK0EGZdiU8rGg3UZdwImrawsVPyw=="],
+    "@capacitor/android": ["@capacitor/android@9.0.0", "", { "peerDependencies": { "@capacitor/core": "^9.0.0" } }, "sha512-Utw6UPfVUytTRgcaN7ijBci8YJGLqQnzpvfYIvmSwjm/3h4i9AHoUNlae+rlCoDbgXfVTYpoCkH9Z+hthLZDmQ=="],
 
-    "@capacitor/cli": ["@capacitor/cli@9.0.0-rc.0", "", { "dependencies": { "@ionic/cli-framework-output": "^2.2.8", "@ionic/utils-subprocess": "^3.0.1", "@ionic/utils-terminal": "^2.3.5", "agent-cli-detector": "^0.1.7", "commander": "^12.1.0", "debug": "^4.4.0", "env-paths": "^2.2.0", "fs-extra": "^11.2.0", "kleur": "^4.1.5", "native-run": "^2.0.3", "open": "^8.4.0", "plist": "^3.1.0", "prompts": "^2.4.2", "rimraf": "^6.0.1", "semver": "^7.6.3", "tar": "^7.5.3", "tslib": "^2.8.1", "xcode": "^4.0.0", "xml2js": "^0.6.2" }, "bin": { "cap": "bin/capacitor", "capacitor": "bin/capacitor" } }, "sha512-4DhPEYn50sGVs3H5Fke5ItFA4FofPlRVdOH3hvvSaHcFkCll3V/yBjozSyP0E7uHwOHSCJXtqli8EL2WOOrE+Q=="],
+    "@capacitor/cli": ["@capacitor/cli@9.0.0", "", { "dependencies": { "@ionic/cli-framework-output": "^2.2.8", "@ionic/utils-subprocess": "^3.0.1", "@ionic/utils-terminal": "^2.3.5", "agent-cli-detector": "^0.1.7", "commander": "^12.1.0", "debug": "^4.4.0", "env-paths": "^2.2.0", "fs-extra": "^11.2.0", "kleur": "^4.1.5", "native-run": "^2.0.3", "open": "^8.4.0", "plist": "^3.1.0", "prompts": "^2.4.2", "rimraf": "^6.0.1", "semver": "^7.6.3", "tar": "^7.5.3", "tslib": "^2.8.1", "xcode": "^4.0.0", "xml2js": "^0.6.2" }, "bin": { "cap": "bin/capacitor", "capacitor": "bin/capacitor" } }, "sha512-TrhLREreSMRntQeQd2vNJRgj8JkI6oELhjvSYQihA9Otjek76gd+gbG248+xKUBXwb0q6YDm+eRceC+KnFDbIg=="],
 
-    "@capacitor/core": ["@capacitor/core@9.0.0-rc.0", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-mZd6kO1MaJBD5KH7+SDWv0T9n4xnudVqyA4twmvq7bKU/5viEaVGS/F+Yc8rb3GKwMPFldfVldKSzi+Xnv6zGQ=="],
+    "@capacitor/core": ["@capacitor/core@9.0.0", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-LbXWyB/KpqpKUxabIkhEK7KRjkNXaX8IBwm5zQyCpDbL2FAS6XNGmfyoSl+X6Mg4+z5XUYJXWYO3GAVx5QZRMQ=="],
 
     "@capacitor/docgen": ["@capacitor/docgen@0.3.1", "", { "dependencies": { "colorette": "^2.0.20", "github-slugger": "^1.5.0", "minimist": "^1.2.8", "typescript": "~4.2.4" }, "bin": { "docgen": "bin/docgen" } }, "sha512-WBdAUquQC4hiZOVk1YbY5Rs3vlDrNdCGt3KGnMa2dc2UBa91Q7PQ/jLW/oZyfVIfiXWu7t1KUhhM3MyiZepUrQ=="],
 
-    "@capacitor/ios": ["@capacitor/ios@9.0.0-rc.0", "", { "peerDependencies": { "@capacitor/core": "^9.0.0-rc.0" } }, "sha512-1YF/U+jne0gIdjbQm8BUcyJH/qPuEVyMv0Gn3RFBRjuD7lxapCbu+ZrlHNhg8ib86i9wGe5vwce/eQ0zyGNjTQ=="],
+    "@capacitor/ios": ["@capacitor/ios@9.0.0", "", { "peerDependencies": { "@capacitor/core": "^9.0.0" } }, "sha512-7gpian5iCiUzWNDFbPDEr9Du7cyvgwLR1+bG2gbaow0hyscW1Smg0gihtFtyf4L2ojLy69+1wrgIJYa9RPzQ3Q=="],
 
     "@capgo/capacitor-firebase-analytics": ["@capgo/capacitor-firebase-analytics@workspace:packages/analytics"],
 
@@ -824,7 +824,7 @@
 
     "dataloader": ["dataloader@1.4.0", "", {}, "sha512-68s5jYdlvasItOJnCuI2Q9s4q98g0pCyL3HrcKJu8KNugUl8ahgmZYg38ysLTgQjjXX3H8CJLkAvWrclWfcalw=="],
 
-    "debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+    "debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
 
     "decode-uri-component": ["decode-uri-component@0.4.1", "", {}, "sha512-+8VxcR21HhTy8nOt6jf20w0c9CADrw1O8d+VZ/YzzCt4bJ3uBjw+D1q2osAB8RnpwwaeYBxy0HyKQxD5JBMuuQ=="],
 
@@ -1322,6 +1322,8 @@
 
     "@capacitor/cli/fs-extra": ["fs-extra@11.3.0", "", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-Z4XaCL6dUDHfP/jT25jJKMmtxvuwbkrD1vNSMFlo9lNLY2c5FHYSQgHPRZUjAB26TpDEoW9HCOgplrdbaPV/ew=="],
 
+    "@capacitor/cli/semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
+
     "@capacitor/docgen/typescript": ["typescript@4.2.4", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-V+evlYHZnQkaz8TRBuxTA92yZBPotr5H+WhQ7bD3hZUndx5tGOa1fuCgeSjxAzM1RiN5IzvadIXTVefuuwZCRg=="],
 
     "@changesets/apply-release-plan/prettier": ["prettier@2.8.8", "", { "bin": { "prettier": "bin-prettier.js" } }, "sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q=="],
@@ -1332,11 +1334,29 @@
 
     "@eslint-community/eslint-utils/eslint-visitor-keys": ["eslint-visitor-keys@3.4.3", "", {}, "sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag=="],
 
+    "@eslint/config-array/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
     "@grpc/grpc-js/@types/node": ["@types/node@14.18.63", "", {}, "sha512-fAtCfv4jJg+ExtXhvCkCqUKZ+4ok/JQk01qDKhL5BDDoS3AxKXhV5/MAVUZyQnSEd2GT92fkgZl0pz0Q0AzcIQ=="],
+
+    "@ionic/cli-framework-output/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
+    "@ionic/utils-array/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
+    "@ionic/utils-fs/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
 
     "@ionic/utils-fs/fs-extra": ["fs-extra@9.1.0", "", { "dependencies": { "at-least-node": "^1.0.0", "graceful-fs": "^4.2.0", "jsonfile": "^6.0.1", "universalify": "^2.0.0" } }, "sha512-hcg3ZmepS30/7BSFqRvoo3DOMQu7IjqxO5nCDt+zM9XWjb33Wg7ziNT+Qvqbuc3+gWpzO02JubVyk2G4Zvo1OQ=="],
 
+    "@ionic/utils-object/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
+    "@ionic/utils-process/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
     "@ionic/utils-process/signal-exit": ["signal-exit@3.0.7", "", {}, "sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ=="],
+
+    "@ionic/utils-stream/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
+    "@ionic/utils-subprocess/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
+
+    "@ionic/utils-terminal/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
 
     "@ionic/utils-terminal/signal-exit": ["signal-exit@3.0.7", "", {}, "sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ=="],
 
@@ -1368,14 +1388,6 @@
 
     "@typescript-eslint/eslint-plugin/ignore": ["ignore@7.0.16", "", {}, "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A=="],
 
-    "@typescript-eslint/parser/debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
-
-    "@typescript-eslint/project-service/debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
-
-    "@typescript-eslint/type-utils/debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
-
-    "@typescript-eslint/typescript-estree/debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
-
     "@typescript-eslint/typescript-estree/semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 
     "cli-truncate/slice-ansi": ["slice-ansi@8.0.0", "", { "dependencies": { "ansi-styles": "^6.2.3", "is-fullwidth-code-point": "^5.1.0" } }, "sha512-stxByr12oeeOyY2BlviTNQlYV5xOj47GirPr4yA1hE9JCtxfQN0+tVbkxwCtYDQWhEKWFHsEK48ORg5jrouCAg=="],
@@ -1384,7 +1396,7 @@
 
     "cliui/wrap-ansi": ["wrap-ansi@7.0.0", "", { "dependencies": { "ansi-styles": "^4.0.0", "string-width": "^4.1.0", "strip-ansi": "^6.0.0" } }, "sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q=="],
 
-    "eslint-plugin-import-x/debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
+    "eslint/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
 
     "eslint-plugin-import-x/semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 
@@ -1405,6 +1417,8 @@
     "micromatch/picomatch": ["picomatch@2.3.1", "", {}, "sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA=="],
 
     "mlly/acorn": ["acorn@8.15.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="],
+
+    "native-run/debug": ["debug@4.4.0", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA=="],
 
     "p-locate/p-limit": ["p-limit@3.1.0", "", { "dependencies": { "yocto-queue": "^0.1.0" } }, "sha512-TYOanM3wGwNGsZN2cVTYPArw454xnXj5qmWF1bEoAc4+cU/ol7GVh7odevjp1FNHduHc3KZMcFduxU5Xc6uJRQ=="],
 
