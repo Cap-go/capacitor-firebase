@@ -6,6 +6,9 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 derived_data="${1:-$repo_root/example-app/ios/DerivedData}"
+if [[ "$derived_data" != /* ]]; then
+  derived_data="$(cd "$repo_root" && cd "$(dirname "$derived_data")" && pwd)/$(basename "$derived_data")"
+fi
 
 cd "$repo_root/example-app"
 bun install

@@ -16,11 +16,36 @@ work="$(mktemp -d)"
 out="${MAESTRO_LOG_DIR:-$work}"
 mkdir -p "$out"
 emulator_pid=""
+airplane_mode_initial=""
+read_airplane_mode() {
+  adb shell settings get global airplane_mode_on 2>/dev/null | tr -d '\r'
+}
+restore_airplane_mode() {
+  if [ -z "$airplane_mode_initial" ]; then
+    return
+  fi
+  local current
+  current="$(read_airplane_mode)"
+  if [ "$current" = "$airplane_mode_initial" ]; then
+    return
+  fi
+  adb shell settings put global airplane_mode_on "$airplane_mode_initial" >/dev/null 2>&1 || true
+  if [ "$airplane_mode_initial" = "1" ]; then
+    adb shell cmd connectivity airplane-mode enable >/dev/null 2>&1 \
+      || adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >/dev/null 2>&1 \
+      || true
+  else
+    adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 \
+      || adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false >/dev/null 2>&1 \
+      || true
+  fi
+}
 cleanup() {
+  restore_airplane_mode
   adb shell am force-stop "$app_id" >/dev/null 2>&1 || true
   if [ -n "$emulator_pid" ]; then
-    pkill -f "emulators:start --only auth --project demo-capgo-maestro" 2>/dev/null || true
-    kill "$emulator_pid" 2>/dev/null || true
+    kill -TERM "-$emulator_pid" 2>/dev/null || kill -TERM "$emulator_pid" 2>/dev/null || true
+    wait "$emulator_pid" 2>/dev/null || true
   fi
   rm -rf "$work"
 }
@@ -28,7 +53,7 @@ trap cleanup EXIT
 
 echo "sha=$(git -C "$repo_root" rev-parse HEAD) dirty=$(git -C "$repo_root" status --porcelain | wc -l | tr -d ' ')"
 echo "device=$(adb shell getprop ro.product.model | tr -d '\r') api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-(cd "$repo_root/example-app" && exec bunx firebase-tools@14 emulators:start --only auth --project demo-capgo-maestro) \
+setsid bash -c "cd \"$repo_root/example-app\" && exec bunx firebase-tools@14 emulators:start --only auth --project demo-capgo-maestro" \
   > "$out/auth-emulator.log" 2>&1 < /dev/null &
 emulator_pid=$!
 for _ in $(seq 1 90); do
@@ -39,8 +64,13 @@ curl -fs -o /dev/null http://127.0.0.1:9099/ || { echo "FAIL: auth emulator did 
 adb uninstall "$app_id" >/dev/null 2>&1 || true
 adb install -r "$apk"
 adb logcat -c
+airplane_mode_initial="$(read_airplane_mode)"
 rc=0
-maestro test --test-output-dir "$work/maestro-out" "$repo_root/.maestro/firebase-android.yaml" || rc=$?
+maestro_cmd=(maestro test --test-output-dir "$work/maestro-out")
+if [ -n "${ANDROID_SERIAL:-}" ]; then
+  maestro_cmd=(maestro --device "$ANDROID_SERIAL" test --test-output-dir "$work/maestro-out")
+fi
+"${maestro_cmd[@]}" "$repo_root/.maestro/firebase-android.yaml" || rc=$?
 adb logcat -d -v time > "$work/logcat-full.txt" || true
 # Keep the plugin result lines, plugin errors and crashes.
 grep -E '\[maestro\]|Capacitor/Console|FirebaseAuthentication|FirebaseAppCheck|FirebaseMessaging|FirebasePerformance|AndroidRuntime|FATAL' \
