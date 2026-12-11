@@ -53,6 +53,10 @@ appId: app.capgo.firebase.auth.maestro
 - assertVisible:
     text: "performance.stopTrace.again rejected .*"
 - takeScreenshot: android-performance
+- extendedWaitUntil:
+    visible:
+      text: "Run Auth network"
+    timeout: 30000
 - setAirplaneMode: enabled
 - tapOn: "Run Auth network"
 - extendedWaitUntil:

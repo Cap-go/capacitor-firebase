@@ -175,43 +175,9 @@ jobs:
           name: maestro-android-apk
           path: example-app/android/app/build/outputs/apk/debug/app-debug.apk
 
-  maestro-android-plugins:
+  maestro-android-e2e:
     timeout-minutes: 10
-    name: Maestro Android plugins example app
-    runs-on: ubuntu-latest
-    needs: maestro-android-build
-    steps:
-      - name: Check out
-        uses: actions/checkout@v7
-      - name: Download Android Maestro APK
-        uses: actions/download-artifact@v6
-        with:
-          name: maestro-android-apk
-          path: example-app/android/app/build/outputs/apk/debug
-      - name: Run Maestro plugin flows on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 29
-          arch: x86_64
-          target: google_apis
-          cores: 4
-          emulator-boot-timeout: 300
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: |
-            export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android-plugins"
-            export MAESTRO_ANDROID_FLOW=firebase-android-plugins.yaml
-            export MAESTRO_SKIP_AUTH_EMULATOR_START=1
-            bash scripts/ci/run-maestro-android-ci.sh
-      - name: Upload Maestro Android plugin artifacts
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: maestro-results-android-plugins
-          path: maestro-results/android-plugins
-
-  maestro-android-auth:
-    timeout-minutes: 10
-    name: Maestro Android authentication example app
+    name: Maestro Android example app
     runs-on: ubuntu-latest
     needs: maestro-android-build
     steps:
@@ -223,26 +189,26 @@ jobs:
         with:
           name: maestro-android-apk
           path: example-app/android/app/build/outputs/apk/debug
-      - name: Run Maestro authentication flow on Android emulator
+      - name: Run Maestro on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: 30
           arch: x86_64
           target: google_apis
-          cores: 4
-          emulator-boot-timeout: 300
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -no-metrics
           script: |
             export PATH="$HOME/.bun/bin:$PATH"
-            export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android-auth"
-            export MAESTRO_ANDROID_FLOW=firebase-android-auth.yaml
+            export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android"
+            export MAESTRO_ANDROID_FLOW=firebase-android.yaml
             bash scripts/ci/run-maestro-android-ci.sh
-      - name: Upload Maestro Android auth artifacts
+      - name: Upload Maestro Android artifacts
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: maestro-results-android-auth
-          path: maestro-results/android-auth
+          name: maestro-results-android
+          path: maestro-results/android
 
   maestro-ios-build:
     timeout-minutes: 10
