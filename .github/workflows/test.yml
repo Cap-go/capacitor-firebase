@@ -193,11 +193,7 @@ jobs:
           emulator-boot-timeout: 600
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-metrics
-          script: |
-            export PATH="$HOME/.bun/bin:$PATH"
-            export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android"
-            export MAESTRO_ANDROID_FLOW=firebase-android-auth.yaml
-            bash scripts/ci/run-maestro-android-ci.sh
+          script: bash -lc 'export PATH="$HOME/.bun/bin:$PATH"; export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android"; bash scripts/ci/run-maestro-android-ci.sh firebase-android-auth.yaml'
       - name: Upload Maestro Android artifacts
         if: always()
         uses: actions/upload-artifact@v5
