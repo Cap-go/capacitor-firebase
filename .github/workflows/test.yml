@@ -142,10 +142,9 @@ jobs:
         run: bun run affected:verify:web
 
   maestro-android-e2e:
-    # Linux hosted runners lack /dev/kvm; build the APK and run Maestro on one macOS job to save a runner slot.
     timeout-minutes: 25
     name: Maestro Android example app
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -170,14 +169,30 @@ jobs:
           bunx cap sync android
           cd android
           ./gradlew assembleDebug
+      - name: Enable KVM
+        run: |
+          set -euo pipefail
+          if [[ ! -e /dev/kvm ]]; then
+            echo "No /dev/kvm on runner; emulator will be slow"
+            exit 0
+          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm
+          ls -la /dev/kvm
+          egrep -q '(vmx|svm)' /proc/cpuinfo
       - name: Run Maestro on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          arch: arm64-v8a
+          api-level: 34
+          arch: x86_64
           target: google_apis
+          cores: 2
+          ram-size: 2048M
           emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -no-metrics
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-metrics
           script: |
             export PATH="$HOME/.bun/bin:$PATH"
             export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android"
