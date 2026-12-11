@@ -172,15 +172,26 @@
   });
   on('run-auth-errors', async () => {
     // The placeholder project has no valid API key, so the real backend answers with a generic internal error.
-    await call(
-      'auth.signIn.placeholderKey',
-      'FirebaseAuthentication',
-      'signInWithEmailAndPassword',
-      {
-        email: 'nobody@example.com',
-        password: 'wrong-password',
-      },
-    );
+    for (let attempt = 0; attempt < 5; attempt++) {
+      if (attempt > 0) {
+        await new Promise(r => setTimeout(r, 2500));
+        results.replaceChildren();
+      }
+      await call(
+        'auth.signIn.placeholderKey',
+        'FirebaseAuthentication',
+        'signInWithEmailAndPassword',
+        {
+          email: 'nobody@example.com',
+          password: 'wrong-password',
+        },
+      );
+      const placeholderLine = [...results.querySelectorAll('p')]
+        .map(p => p.textContent)
+        .find(t => t.startsWith('auth.signIn.placeholderKey'));
+      if (placeholderLine && placeholderLine.includes('API key not valid'))
+        break;
+    }
     // Local Firebase Auth emulator (demo-capgo-maestro) started by scripts/run-android-maestro-firebase.sh.
     await call(
       'auth.useEmulator.9099',
