@@ -37,15 +37,20 @@ case "$flow" in
 esac
 if [[ "$needs_auth_emulator" == "1" ]]; then
   if [[ "${MAESTRO_SKIP_AUTH_EMULATOR_START:-}" != "1" ]]; then
-    (cd "$repo_root/example-app" && exec bunx firebase-tools@14 emulators:start --only auth --project demo-capgo-maestro) \
+    (cd "$repo_root/example-app" && exec bunx firebase emulators:start --only auth --project demo-capgo-maestro) \
       > "$out/auth-emulator.log" 2>&1 < /dev/null &
     emulator_pid=$!
-    for _ in $(seq 1 45); do
+    wait_iters="${MAESTRO_AUTH_EMULATOR_WAIT_ITERS:-120}"
+    for _ in $(seq 1 "$wait_iters"); do
       if curl -fs -o /dev/null http://127.0.0.1:9099/; then break; fi
       sleep 2
     done
   fi
-  curl -fs -o /dev/null http://127.0.0.1:9099/ || { echo "FAIL: auth emulator did not start" >&2; exit 1; }
+  curl -fs -o /dev/null http://127.0.0.1:9099/ || {
+    echo "FAIL: auth emulator did not start" >&2
+    tail -80 "$out/auth-emulator.log" >&2 || true
+    exit 1
+  }
 fi
 adb uninstall "$app_id" >/dev/null 2>&1 || true
 adb install -r "$apk"

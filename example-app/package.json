@@ -17,6 +17,7 @@
     "@capgo/capacitor-firebase-performance": "file:../packages/performance"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.0.0"
+    "@capacitor/cli": "8.0.0",
+    "firebase-tools": "14.27.0"
   }
 }
