@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Firebase Authentication Maestro</title>
+    <style>
+      button {
+        display: block;
+        margin: 6px 0;
+        font-size: 16px;
+      }
+      #android-results p {
+        margin: 2px 0;
+        font-size: 13px;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Firebase Authentication Maestro</h1>
+    <!-- Stays empty until the native plugin call settles. Maestro only asserts on text written from the call result. -->
+    <p id="get-current-user-result" aria-label="get-current-user-result"></p>
+    <!-- Android runtime checks. Each button calls the real native plugins and writes one line per settled call. -->
+    <button id="run-appcheck">Run App Check</button>
+    <button id="run-messaging">Run Messaging</button>
+    <button id="run-performance">Run Performance</button>
+    <button id="run-auth-network">Run Auth network</button>
+    <button id="run-auth-errors">Run Auth errors</button>
+    <div id="android-results"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

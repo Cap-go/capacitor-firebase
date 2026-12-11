@@ -141,6 +141,94 @@ jobs:
       - name: Build packages affected by changes
         run: bun run affected:verify:web
 
+  maestro-android-example:
+    timeout-minutes: 10
+    name: Maestro Android example app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+      - name: Check out
+        uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Set up Java ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
+      - name: Install dependencies and build plugins
+        run: |
+          bun i
+          bun run build
+      - name: Build example app APK
+        run: |
+          cd example-app
+          bun install
+          bunx cap sync android
+          cd android
+          ./gradlew assembleDebug
+      - name: Install Maestro CLI
+        env:
+          MAESTRO_VERSION: 2.12.1
+        run: bash scripts/ci/install-maestro.sh
+      - name: Run Maestro on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          MAESTRO_VERSION: 2.12.1
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            export PATH="$HOME/.bun/bin:$HOME/.maestro/bin:$PATH"
+            export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android"
+            mkdir -p "$MAESTRO_LOG_DIR"
+            bash scripts/run-android-maestro-firebase.sh example-app/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Upload Maestro Android artifacts
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: maestro-results-android
+          path: maestro-results/android
+
+  maestro-ios-auth:
+    timeout-minutes: 10
+    name: Maestro iOS authentication example app
+    runs-on: macos-15
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+      - name: Check out
+        uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.4'
+      - name: Install dependencies and build plugins
+        run: |
+          bun i
+          bun run build
+      - name: Install Maestro CLI
+        env:
+          MAESTRO_VERSION: 2.12.1
+        run: bash scripts/ci/install-maestro.sh
+      - name: Run Maestro iOS authentication flow
+        env:
+          MAESTRO_LOG_DIR: ${{ github.workspace }}/maestro-results/ios
+        run: bash scripts/ci/run-maestro-ios-auth-ci.sh
+      - name: Upload Maestro iOS artifacts
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: maestro-results-ios
+          path: maestro-results/ios
+
   lint:
     # Allow up to 45 minutes for full monorepo iOS builds after upstream sync.
     timeout-minutes: 10

@@ -1,0 +1,18 @@
+{
+  "appId": "app.capgo.firebase.auth.maestro",
+  "appName": "FirebaseAuthMaestro",
+  "webDir": "www",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": [
+        "google.com"
+      ]
+    }
+  },
+  "ios": {
+    "includePlugins": [
+      "@capgo/capacitor-firebase-authentication"
+    ]
+  }
+}
