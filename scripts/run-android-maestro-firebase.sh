@@ -68,7 +68,11 @@ grep -E '\[maestro\]|Capacitor/Console|FirebaseAuthentication|FirebaseAppCheck|F
   "$work/logcat-full.txt" > "$out/android-logcat.txt" || true
 find "$work/maestro-out" -name 'android-*.png' -exec cp {} "$out/" \; 2>/dev/null || true
 grep -E '\[maestro\]' "$out/android-logcat.txt" || true
-if grep -Eq 'FATAL EXCEPTION' "$work/logcat-full.txt"; then echo "FAIL: app crashed" >&2; exit 1; fi
+if grep -Eq 'FATAL EXCEPTION' "$work/logcat-full.txt" \
+  && grep -Fq "Process: $app_id" "$work/logcat-full.txt"; then
+  echo "FAIL: app crashed" >&2
+  exit 1
+fi
 case "$flow" in
   firebase-android-auth.yaml | firebase-android.yaml)
     if ! grep -Eq '\[maestro\] getCurrentUser resolved \{"user":null\}' "$out/android-logcat.txt"; then

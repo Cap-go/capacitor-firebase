@@ -5,9 +5,12 @@ version="${MAESTRO_VERSION:-2.12.1}"
 install_dir="${HOME}/.maestro/bin"
 
 if [[ -x "${install_dir}/maestro" ]]; then
-  echo "Maestro already installed at ${install_dir}/maestro"
-  "${install_dir}/maestro" --version
-  exit 0
+  installed="$("${install_dir}/maestro" --version 2>/dev/null | awk '{print $NF}')"
+  if [[ "$installed" == "$version" ]]; then
+    echo "Maestro already installed at ${install_dir}/maestro ($version)"
+    exit 0
+  fi
+  echo "Maestro $installed installed; installing requested $version"
 fi
 
 if [[ ! -x "${install_dir}/maestro" ]]; then

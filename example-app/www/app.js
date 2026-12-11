@@ -170,7 +170,12 @@
     );
     write('auth.network.done');
   });
+  let authErrorsRun = false;
   on('run-auth-errors', async () => {
+    if (authErrorsRun) {
+      location.reload();
+      return;
+    }
     // The placeholder project has no valid API key, so the real backend answers with a generic internal error.
     for (let attempt = 0; attempt < 5; attempt++) {
       if (attempt > 0) {
@@ -209,5 +214,6 @@
       },
     );
     write('auth.done');
+    authErrorsRun = true;
   });
 })();
