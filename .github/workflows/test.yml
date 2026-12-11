@@ -183,11 +183,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-      - name: Install Maestro CLI
-        env:
-          MAESTRO_VERSION: 2.12.1
-        run: bash scripts/ci/install-maestro.sh
       - name: Download Android Maestro APK
         uses: actions/download-artifact@v6
         with:
@@ -196,12 +191,13 @@ jobs:
       - name: Run Maestro plugin flows on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 29
           arch: x86_64
           target: google_apis
+          cores: 4
+          emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: |
-            export PATH="$HOME/.bun/bin:$HOME/.maestro/bin:$PATH"
             export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android-plugins"
             export MAESTRO_ANDROID_FLOW=firebase-android-plugins.yaml
             export MAESTRO_SKIP_AUTH_EMULATOR_START=1
@@ -222,43 +218,24 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      - name: Install Maestro CLI
-        env:
-          MAESTRO_VERSION: 2.12.1
-        run: bash scripts/ci/install-maestro.sh
       - name: Download Android Maestro APK
         uses: actions/download-artifact@v6
         with:
           name: maestro-android-apk
           path: example-app/android/app/build/outputs/apk/debug
-      - name: Start Firebase Auth emulator
-        run: |
-          cd example-app
-          bunx firebase-tools@14 emulators:start --only auth --project demo-capgo-maestro \
-            > "$RUNNER_TEMP/auth-emulator.log" 2>&1 &
-          echo $! > "$RUNNER_TEMP/auth-emulator.pid"
-          for _ in $(seq 1 45); do
-            if curl -fs -o /dev/null http://127.0.0.1:9099/; then
-              echo "Auth emulator ready"
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "Auth emulator failed to start" >&2
-          tail -50 "$RUNNER_TEMP/auth-emulator.log" >&2 || true
-          exit 1
       - name: Run Maestro authentication flow on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 29
           arch: x86_64
           target: google_apis
+          cores: 4
+          emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: |
-            export PATH="$HOME/.bun/bin:$HOME/.maestro/bin:$PATH"
+            export PATH="$HOME/.bun/bin:$PATH"
             export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android-auth"
             export MAESTRO_ANDROID_FLOW=firebase-android-auth.yaml
-            export MAESTRO_SKIP_AUTH_EMULATOR_START=1
             bash scripts/ci/run-maestro-android-ci.sh
       - name: Upload Maestro Android auth artifacts
         if: always()
@@ -305,10 +282,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
-      - name: Install Maestro CLI
-        env:
-          MAESTRO_VERSION: 2.12.1
-        run: bash scripts/ci/install-maestro.sh
       - name: Download iOS Maestro app
         uses: actions/download-artifact@v6
         with:
@@ -316,7 +289,9 @@ jobs:
       - name: Run Maestro iOS authentication flow
         env:
           MAESTRO_LOG_DIR: ${{ github.workspace }}/maestro-results/ios
+          MAESTRO_VERSION: 2.12.1
         run: |
+          bash scripts/ci/install-maestro.sh
           mkdir -p "${{ runner.temp }}/maestro-ios-app"
           tar -xzf maestro-ios-app.tar.gz -C "${{ runner.temp }}/maestro-ios-app"
           export MAESTRO_IOS_APP_PATH="${{ runner.temp }}/maestro-ios-app/App.app"

@@ -59,6 +59,13 @@ grep -E '\[maestro\]|Capacitor/Console|FirebaseAuthentication|FirebaseAppCheck|F
 find "$work/maestro-out" -name 'android-*.png' -exec cp {} "$out/" \; 2>/dev/null || true
 grep -E '\[maestro\]' "$out/android-logcat.txt" || true
 if grep -Eq 'FATAL EXCEPTION' "$work/logcat-full.txt"; then echo "FAIL: app crashed" >&2; exit 1; fi
-if ! grep -Eq '\[maestro\] getCurrentUser resolved \{"user":null\}' "$out/android-logcat.txt"; then echo "FAIL: no getCurrentUser result in logcat" >&2; exit 1; fi
+case "$flow" in
+  firebase-android-auth.yaml | firebase-android.yaml)
+    if ! grep -Eq '\[maestro\] getCurrentUser resolved \{"user":null\}' "$out/android-logcat.txt"; then
+      echo "FAIL: no getCurrentUser result in logcat" >&2
+      exit 1
+    fi
+    ;;
+esac
 if [ "$rc" -ne 0 ]; then echo "FAIL: maestro rc=$rc" >&2; exit "$rc"; fi
 echo "PASS (android)"
