@@ -37,10 +37,14 @@
 (function () {
   const results = document.getElementById('android-results');
   const capacitor = window.Capacitor;
+  const clearResults = () => {
+    results.innerHTML = '';
+  };
   const write = text => {
     const line = document.createElement('p');
     line.textContent = text;
     results.appendChild(line);
+    line.scrollIntoView({ block: 'end', behavior: 'instant' });
     console.log('[maestro] ' + text);
   };
   const call = async (label, plugin, method, options) => {
@@ -76,6 +80,7 @@
     }
   };
   on('run-appcheck', async () => {
+    clearResults();
     await call('appcheck.initialize', 'FirebaseAppCheck', 'initialize', {
       debugToken: true,
     });
@@ -88,6 +93,7 @@
     write('appcheck.done' + (token ? ' token' : ' no-token'));
   });
   on('run-messaging', async () => {
+    clearResults();
     await call(
       'messaging.checkPermissions',
       'FirebaseMessaging',
@@ -124,6 +130,7 @@
     write('messaging.done');
   });
   on('run-performance', async () => {
+    clearResults();
     await call('performance.startTrace', 'FirebasePerformance', 'startTrace', {
       traceName: 'maestro_trace',
     });
@@ -157,6 +164,7 @@
     write('performance.done');
   });
   on('run-auth-network', async () => {
+    clearResults();
     // Maestro turns airplane mode on before this button, so the SDK raises FirebaseNetworkException.
     await call(
       'auth.signIn.offline',
@@ -170,6 +178,7 @@
     write('auth.network.done');
   });
   on('run-auth-errors', async () => {
+    clearResults();
     // The placeholder project has no valid API key, so the real backend answers with a generic internal error.
     await call(
       'auth.signIn.placeholderKey',
