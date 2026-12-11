@@ -2,7 +2,7 @@
 # Runs the Android Maestro flow for example-app (app-check, messaging, performance, auth error codes).
 # Usage: scripts/run-android-maestro-firebase.sh <path/to/app-debug.apk>
 # Build the APK first: cd example-app && bun install && bunx cap sync android && (cd android && ./gradlew assembleDebug)
-# Starts a local Firebase Auth emulator (npx firebase-tools, project demo-capgo-maestro, port 9099) for the
+# Starts a local Firebase Auth emulator (bunx firebase-tools, project demo-capgo-maestro, port 9099) for the
 # bad credential check; the app reaches it at 10.0.2.2:9099.
 # Env: ANDROID_SERIAL (defaults to the only connected device), MAESTRO_LOG_DIR (keeps logcat and screenshots).
 set -euo pipefail
@@ -28,7 +28,7 @@ trap cleanup EXIT
 
 echo "sha=$(git -C "$repo_root" rev-parse HEAD) dirty=$(git -C "$repo_root" status --porcelain | wc -l | tr -d ' ')"
 echo "device=$(adb shell getprop ro.product.model | tr -d '\r') api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-(cd "$repo_root/example-app" && exec npx --yes firebase-tools@14 emulators:start --only auth --project demo-capgo-maestro) \
+(cd "$repo_root/example-app" && exec bunx firebase-tools@14 emulators:start --only auth --project demo-capgo-maestro) \
   > "$out/auth-emulator.log" 2>&1 < /dev/null &
 emulator_pid=$!
 for _ in $(seq 1 90); do
