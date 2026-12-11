@@ -1,0 +1,51 @@
+# Android plugin checks (app-check, messaging, performance) for example-app.
+appId: app.capgo.firebase.auth.maestro
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      text: "Run App Check"
+    timeout: 60000
+- tapOn: "Run App Check"
+- extendedWaitUntil:
+    visible:
+      text: "appcheck.done.*"
+    timeout: 60000
+- assertVisible:
+    text: "appcheck.initialize resolved null"
+- assertVisible:
+    text: "appcheck.getToken (resolved|rejected).*"
+- takeScreenshot: android-appcheck
+- tapOn: "Run Messaging"
+- extendedWaitUntil:
+    visible:
+      text: "messaging.done"
+    timeout: 30000
+- assertVisible:
+    text: 'messaging.checkPermissions resolved \{"receive":"(prompt|prompt-with-rationale|denied|granted)"\}'
+- assertVisible:
+    text: "messaging.createChannel resolved null"
+- assertVisible:
+    text: "messaging.channelFound true"
+- assertVisible:
+    text: "messaging.subscribeToTopic.missing rejected .*topic must be provided."
+- takeScreenshot: android-messaging
+- tapOn: "Run Performance"
+- extendedWaitUntil:
+    visible:
+      text: "performance.done"
+    timeout: 30000
+- assertVisible:
+    text: "performance.startTrace resolved null"
+- assertVisible:
+    text: "performance.putMetric resolved null"
+- assertVisible:
+    text: 'performance.getMetric resolved \{"value":3000000000\}'
+- assertVisible:
+    text: "performance.putMetric.missingNum rejected .*num must be provided."
+- assertVisible:
+    text: "performance.stopTrace resolved null"
+- assertVisible:
+    text: "performance.stopTrace.again rejected .*"
+- takeScreenshot: android-performance

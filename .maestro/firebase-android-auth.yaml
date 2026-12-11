@@ -1,0 +1,31 @@
+# Android authentication error paths for example-app (no real Firebase secrets).
+appId: app.capgo.firebase.auth.maestro
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      text: "Run Auth network"
+    timeout: 60000
+- setAirplaneMode: enabled
+- tapOn: "Run Auth network"
+- extendedWaitUntil:
+    visible:
+      text: "auth.network.done"
+    timeout: 45000
+- assertVisible:
+    text: "auth.signIn.offline rejected auth/network-request-failed .*"
+- takeScreenshot: android-auth-network
+- setAirplaneMode: disabled
+- tapOn: "Run Auth errors"
+- extendedWaitUntil:
+    visible:
+      text: "auth.done"
+    timeout: 60000
+- assertVisible:
+    text: "auth.signIn.placeholderKey rejected .*API key not valid.*"
+- assertVisible:
+    text: "auth.useEmulator.9099 resolved null"
+- assertVisible:
+    text: "auth.signIn.badCredential rejected auth/(user-not-found|invalid-credential|wrong-password) .*"
+- takeScreenshot: android-auth-errors
