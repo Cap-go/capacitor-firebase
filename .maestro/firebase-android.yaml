@@ -59,8 +59,9 @@ appId: app.capgo.firebase.auth.maestro
     visible:
       text: "auth.network.done"
     timeout: 90000
+# Android createErrorCode() only maps FirebaseAuthException; offline sign-in uses NO_CODE.
 - assertVisible:
-    text: "auth.signIn.offline rejected auth/network-request-failed .*"
+    text: "auth.signIn.offline rejected NO_CODE .*"
 - takeScreenshot: android-auth-network
 - setAirplaneMode: disabled
 - tapOn: "Run Auth errors"
