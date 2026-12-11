@@ -8,8 +8,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 derived_data="${1:-$repo_root/example-app/ios/DerivedData}"
 
 cd "$repo_root/example-app"
-bun install
-bunx cap sync ios
+bun install >&2
+bunx cap sync ios >&2
 
 xcodebuild \
   -project ios/App/App.xcodeproj \

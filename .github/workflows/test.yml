@@ -141,9 +141,9 @@ jobs:
       - name: Build packages affected by changes
         run: bun run affected:verify:web
 
-  maestro-android-example:
+  maestro-android-build:
     timeout-minutes: 10
-    name: Maestro Android example app
+    name: Build Android Maestro example app
     runs-on: ubuntu-latest
     steps:
       - name: Setup Node.js
@@ -169,14 +169,32 @@ jobs:
           bunx cap sync android
           cd android
           ./gradlew assembleDebug
+      - name: Upload Android Maestro APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: maestro-android-apk
+          path: example-app/android/app/build/outputs/apk/debug/app-debug.apk
+
+  maestro-android-example:
+    timeout-minutes: 10
+    name: Maestro Android example app
+    runs-on: ubuntu-latest
+    needs: maestro-android-build
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
       - name: Install Maestro CLI
         env:
           MAESTRO_VERSION: 2.12.1
         run: bash scripts/ci/install-maestro.sh
+      - name: Download Android Maestro APK
+        uses: actions/download-artifact@v6
+        with:
+          name: maestro-android-apk
+          path: example-app/android/app/build/outputs/apk/debug
       - name: Run Maestro on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          MAESTRO_VERSION: 2.12.1
         with:
           api-level: 34
           arch: x86_64
@@ -185,8 +203,7 @@ jobs:
           script: |
             export PATH="$HOME/.bun/bin:$HOME/.maestro/bin:$PATH"
             export MAESTRO_LOG_DIR="$GITHUB_WORKSPACE/maestro-results/android"
-            mkdir -p "$MAESTRO_LOG_DIR"
-            bash scripts/run-android-maestro-firebase.sh example-app/android/app/build/outputs/apk/debug/app-debug.apk
+            bash scripts/ci/run-maestro-android-ci.sh
       - name: Upload Maestro Android artifacts
         if: always()
         uses: actions/upload-artifact@v5
@@ -194,9 +211,9 @@ jobs:
           name: maestro-results-android
           path: maestro-results/android
 
-  maestro-ios-auth:
+  maestro-ios-build:
     timeout-minutes: 10
-    name: Maestro iOS authentication example app
+    name: Build iOS Maestro example app
     runs-on: macos-15
     steps:
       - name: Setup Node.js
@@ -214,14 +231,40 @@ jobs:
         run: |
           bun i
           bun run build
+      - name: Build iOS example app for simulator
+        run: |
+          app_path="$(bash scripts/build-ios-maestro-example-app.sh "${{ runner.temp }}/maestro-ios-derived")"
+          tar -czf maestro-ios-app.tar.gz -C "$(dirname "$app_path")" "$(basename "$app_path")"
+      - name: Upload iOS Maestro app
+        uses: actions/upload-artifact@v5
+        with:
+          name: maestro-ios-app
+          path: maestro-ios-app.tar.gz
+
+  maestro-ios-auth:
+    timeout-minutes: 10
+    name: Maestro iOS authentication example app
+    runs-on: macos-15
+    needs: maestro-ios-build
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
       - name: Install Maestro CLI
         env:
           MAESTRO_VERSION: 2.12.1
         run: bash scripts/ci/install-maestro.sh
+      - name: Download iOS Maestro app
+        uses: actions/download-artifact@v6
+        with:
+          name: maestro-ios-app
       - name: Run Maestro iOS authentication flow
         env:
           MAESTRO_LOG_DIR: ${{ github.workspace }}/maestro-results/ios
-        run: bash scripts/ci/run-maestro-ios-auth-ci.sh
+        run: |
+          mkdir -p "${{ runner.temp }}/maestro-ios-app"
+          tar -xzf maestro-ios-app.tar.gz -C "${{ runner.temp }}/maestro-ios-app"
+          export MAESTRO_IOS_APP_PATH="${{ runner.temp }}/maestro-ios-app/App.app"
+          bash scripts/ci/run-maestro-ios-auth-ci.sh
       - name: Upload Maestro iOS artifacts
         if: always()
         uses: actions/upload-artifact@v5
