@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Minimal Capacitor app used by the Maestro e2e flows for the @capgo Firebase plugins (iOS: authentication, Android: authentication, app-check, messaging, performance).",
   "scripts": {
+    "start": "bun install && bunx cap sync",
     "sync:ios": "cap sync ios",
     "sync:android": "cap sync android"
   },

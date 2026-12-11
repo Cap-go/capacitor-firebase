@@ -23,7 +23,6 @@ cleanup() {
   adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
   adb shell am force-stop "$app_id" >/dev/null 2>&1 || true
   if [ -n "$emulator_pid" ]; then
-    pkill -f "emulators:start --only auth --project demo-capgo-maestro" 2>/dev/null || true
     kill "$emulator_pid" 2>/dev/null || true
   fi
   rm -rf "$work"
@@ -37,7 +36,12 @@ case "$flow" in
   firebase-android-auth.yaml | firebase-android.yaml) needs_auth_emulator=1 ;;
 esac
 if [[ "$needs_auth_emulator" == "1" ]]; then
-  if [[ "${MAESTRO_SKIP_AUTH_EMULATOR_START:-}" != "1" ]]; then
+  if curl -fs -o /dev/null http://127.0.0.1:9099/; then
+    if [[ "${MAESTRO_SKIP_AUTH_EMULATOR_START:-}" != "1" ]]; then
+      echo "FAIL: auth emulator already listening on 9099 (set MAESTRO_SKIP_AUTH_EMULATOR_START=1 to reuse)" >&2
+      exit 1
+    fi
+  elif [[ "${MAESTRO_SKIP_AUTH_EMULATOR_START:-}" != "1" ]]; then
     (cd "$repo_root/example-app" && exec bunx firebase emulators:start --only auth --project demo-capgo-maestro) \
       > "$out/auth-emulator.log" 2>&1 < /dev/null &
     emulator_pid=$!

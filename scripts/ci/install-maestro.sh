@@ -11,7 +11,7 @@ if [[ -x "${install_dir}/maestro" ]]; then
 fi
 
 if [[ ! -x "${install_dir}/maestro" ]]; then
-  curl -Ls "https://get.maestro.mobile.dev" | bash
+  MAESTRO_VERSION="$version" curl -Ls "https://get.maestro.mobile.dev" | MAESTRO_VERSION="$version" bash
 fi
 
 if [[ -n "${GITHUB_PATH:-}" ]]; then

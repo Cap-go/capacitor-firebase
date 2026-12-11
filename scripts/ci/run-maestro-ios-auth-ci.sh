@@ -8,9 +8,13 @@ mkdir -p "$log_dir"
 
 export PATH="${HOME}/.maestro/bin:${PATH}"
 
-preferred="${MAESTRO_IOS_DEVICE:-iPhone 15 iPhone 16 iPhone 14}"
+preferred_json="$(if [[ -n "${MAESTRO_IOS_DEVICE:-}" ]]; then
+  node -e 'console.log(JSON.stringify([process.argv[1]]))' "$MAESTRO_IOS_DEVICE"
+else
+  echo '["iPhone 15","iPhone 16","iPhone 14"]'
+fi)"
 udid="$(xcrun simctl list devices available -j | node -e "
-const preferred = process.argv[1].split(' ').filter(Boolean);
+const preferred = JSON.parse(process.argv[1]);
 const data = JSON.parse(require('fs').readFileSync(0, 'utf8')).devices;
 const iosRuntimes = Object.keys(data)
   .filter(r => r.includes('iOS'))
@@ -32,7 +36,7 @@ for (const runtime of iosRuntimes) {
   }
 }
 process.exit(1);
-" "$preferred")"
+" "$preferred_json")"
 
 export IOS_SIMULATOR_UDID="$udid"
 xcrun simctl boot "$udid" >/dev/null 2>&1 || true
