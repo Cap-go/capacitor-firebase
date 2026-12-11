@@ -227,7 +227,7 @@ jobs:
           MAESTRO_VERSION: 2.12.1
         run: |
           bash scripts/ci/install-maestro.sh
-          app_path="$(bash scripts/build-ios-maestro-example-app.sh "${{ runner.temp }}/maestro-ios-derived")"
+          app_path="$(bash scripts/build-ios-maestro-example-app.sh "${{ runner.temp }}/maestro-ios-derived" | tail -n 1)"
           export MAESTRO_IOS_APP_PATH="$app_path"
           bash scripts/ci/run-maestro-ios-auth-ci.sh
       - name: Upload Maestro iOS artifacts

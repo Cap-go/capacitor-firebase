@@ -41,7 +41,7 @@ xcrun simctl bootstatus "$udid" -b >/dev/null
 if [[ -n "${MAESTRO_IOS_APP_PATH:-}" ]]; then
   app_path="${MAESTRO_IOS_APP_PATH}"
 else
-  app_path="$(bash "$repo_root/scripts/build-ios-maestro-example-app.sh")"
+  app_path="$(bash "$repo_root/scripts/build-ios-maestro-example-app.sh" | tail -n 1)"
 fi
 test -d "$app_path"
 export MAESTRO_LOG_DIR="$log_dir"

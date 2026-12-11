@@ -13,7 +13,11 @@ set -euo pipefail
 variant="${1:-}"
 app_src="${2:-}"
 case "$variant" in
-  default | app-check) ;;
+  default) ;;
+  app-check)
+    echo "Variant app-check is not supported on this branch until useAppCheckForGoogleSignIn ships (see PR #38)." >&2
+    exit 2
+    ;;
   *)
     echo "Usage: $0 <default|app-check> <path/to/App.app>" >&2
     exit 2

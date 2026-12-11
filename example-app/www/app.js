@@ -71,6 +71,7 @@
     const button = document.getElementById(id);
     if (button) {
       button.addEventListener('click', () => {
+        results.replaceChildren();
         run();
       });
     }

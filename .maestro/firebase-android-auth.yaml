@@ -14,7 +14,7 @@ appId: app.capgo.firebase.auth.maestro
       text: "auth.network.done"
     timeout: 45000
 - assertVisible:
-    text: "auth.signIn.offline rejected (auth/network-request-failed|NO_CODE) .*(network error|network-request-failed).*"
+    text: "auth.signIn.offline rejected auth/network-request-failed .*"
 - takeScreenshot: android-auth-network
 - setAirplaneMode: disabled
 - tapOn: "Run Auth errors"

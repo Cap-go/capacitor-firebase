@@ -20,6 +20,7 @@ out="${MAESTRO_LOG_DIR:-$work}"
 mkdir -p "$out"
 emulator_pid=""
 cleanup() {
+  adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
   adb shell am force-stop "$app_id" >/dev/null 2>&1 || true
   if [ -n "$emulator_pid" ]; then
     pkill -f "emulators:start --only auth --project demo-capgo-maestro" 2>/dev/null || true
