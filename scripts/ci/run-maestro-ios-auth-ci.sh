@@ -8,21 +8,31 @@ mkdir -p "$log_dir"
 
 export PATH="${HOME}/.maestro/bin:${PATH}"
 
-device_name="${MAESTRO_IOS_DEVICE:-iPhone 15}"
+preferred="${MAESTRO_IOS_DEVICE:-iPhone 15 iPhone 16 iPhone 14}"
 udid="$(xcrun simctl list devices available -j | node -e "
-const name = process.argv[1];
+const preferred = process.argv[1].split(' ').filter(Boolean);
 const data = JSON.parse(require('fs').readFileSync(0, 'utf8')).devices;
-for (const runtime of Object.keys(data)) {
-  if (!runtime.includes('iOS')) continue;
-  for (const device of data[runtime]) {
-    if (device.name === name && device.isAvailable) {
+const iosRuntimes = Object.keys(data)
+  .filter(r => r.includes('iOS'))
+  .sort((a, b) => b.localeCompare(a));
+for (const runtime of iosRuntimes) {
+  for (const name of preferred) {
+    const device = data[runtime].find(d => d.name === name && d.isAvailable);
+    if (device) {
       console.log(device.udid);
       process.exit(0);
     }
   }
 }
+for (const runtime of iosRuntimes) {
+  const device = data[runtime].find(d => d.name.startsWith('iPhone') && d.isAvailable);
+  if (device) {
+    console.log(device.udid);
+    process.exit(0);
+  }
+}
 process.exit(1);
-" "$device_name")"
+" "$preferred")"
 
 export IOS_SIMULATOR_UDID="$udid"
 xcrun simctl boot "$udid" >/dev/null 2>&1 || true
