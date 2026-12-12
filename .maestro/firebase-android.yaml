@@ -1,0 +1,81 @@
+# Android e2e for the @capgo Firebase plugins in example-app (placeholder google-services.json).
+# Run through scripts/run-android-maestro-firebase.sh, which installs the debug APK, runs this flow
+# and saves a logcat excerpt. Every asserted line is written only from a settled native promise.
+appId: app.capgo.firebase.auth.maestro
+---
+- launchApp:
+    clearState: true
+# The getCurrentUser line carries an aria-label for iOS, so Android exposes the label instead of the text.
+# The runner script checks that line in logcat; here the flow waits for the page.
+- extendedWaitUntil:
+    visible:
+      text: "Run App Check"
+    timeout: 60000
+- tapOn: "Run App Check"
+- extendedWaitUntil:
+    visible:
+      text: "appcheck.done.*"
+    timeout: 180000
+- assertVisible:
+    text: "appcheck.initialize resolved null"
+- assertVisible:
+    text: "appcheck.getToken (resolved|rejected).*"
+- takeScreenshot: android-appcheck
+- tapOn: "Run Messaging"
+- extendedWaitUntil:
+    visible:
+      text: "messaging.done"
+    timeout: 30000
+- assertVisible:
+    text: 'messaging.checkPermissions resolved \{"receive":"(prompt|prompt-with-rationale|denied|granted)"\}'
+- assertVisible:
+    text: "messaging.createChannel resolved null"
+- assertVisible:
+    text: "messaging.channelFound true"
+- assertVisible:
+    text: "messaging.subscribeToTopic.missing rejected .*topic must be provided."
+- takeScreenshot: android-messaging
+- tapOn: "Run Performance"
+- extendedWaitUntil:
+    visible:
+      text: "performance.done"
+    timeout: 30000
+- assertVisible:
+    text: "performance.startTrace resolved null"
+- assertVisible:
+    text: "performance.putMetric resolved null"
+- assertVisible:
+    text: 'performance.getMetric resolved \{"value":3000000000\}'
+- assertVisible:
+    text: "performance.putMetric.missingNum rejected .*num must be provided."
+- assertVisible:
+    text: "performance.stopTrace resolved null"
+- assertVisible:
+    text: "performance.stopTrace.again rejected .*"
+- takeScreenshot: android-performance
+- extendedWaitUntil:
+    visible:
+      text: "Run Auth network"
+    timeout: 30000
+- setAirplaneMode: enabled
+- tapOn: "Run Auth network"
+- extendedWaitUntil:
+    visible:
+      text: "auth.network.done"
+    timeout: 45000
+- assertVisible:
+    text: "auth.signIn.offline rejected auth/network-request-failed .*"
+- takeScreenshot: android-auth-network
+- setAirplaneMode: disabled
+- tapOn: "Run Auth errors"
+- extendedWaitUntil:
+    visible:
+      text: "auth.done"
+    timeout: 60000
+- assertVisible:
+    text: "auth.signIn.placeholderKey rejected .*API key not valid.*"
+- assertVisible:
+    text: "auth.useEmulator.9099 resolved null"
+- assertVisible:
+    text: "auth.signIn.badCredential rejected auth/(user-not-found|invalid-credential|wrong-password) .*"
+- takeScreenshot: android-auth-errors

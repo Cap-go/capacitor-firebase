@@ -5,6 +5,7 @@ import static app.capgo.capacitor.firebase.authentication.FirebaseAuthentication
 import androidx.annotation.Nullable;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
+import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.ActionCodeSettings;
 import com.google.firebase.auth.AdditionalUserInfo;
 import com.google.firebase.auth.AuthCredential;
@@ -72,6 +73,8 @@ public class FirebaseAuthenticationHelper {
             errorCode = errorCode.replaceFirst("ERROR_", "");
             String prefixedErrorCode = String.format("%s/%s", ERROR_CODE_PREFIX, errorCode);
             return snakeToKebabCase(prefixedErrorCode);
+        } else if (exception instanceof FirebaseNetworkException) {
+            return String.format("%s/%s", ERROR_CODE_PREFIX, "network-request-failed");
         }
         return null;
     }
