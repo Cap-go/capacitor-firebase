@@ -13,8 +13,12 @@ if [[ -x "${install_dir}/maestro" ]]; then
   echo "Maestro $installed installed; installing requested $version"
 fi
 
-if [[ ! -x "${install_dir}/maestro" ]]; then
-  MAESTRO_VERSION="$version" curl -Ls "https://get.maestro.mobile.dev" | MAESTRO_VERSION="$version" bash
+MAESTRO_VERSION="$version" curl -Ls "https://get.maestro.mobile.dev" | MAESTRO_VERSION="$version" bash
+
+installed="$("${install_dir}/maestro" --version 2>/dev/null | awk '{print $NF}')"
+if [[ "$installed" != "$version" ]]; then
+  echo "Maestro install left ${installed:-none}, wanted $version" >&2
+  exit 1
 fi
 
 if [[ -n "${GITHUB_PATH:-}" ]]; then
