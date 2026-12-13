@@ -22,6 +22,10 @@ let package = Package(
                 .product(name: "FirebaseCore", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseRemoteConfig", package: "firebase-ios-sdk")
             ],
-            path: "ios/Plugin")
+            path: "ios/Plugin"),
+        .testTarget(
+            name: "CapgoFirebaseRemoteConfigPluginTests",
+            dependencies: ["CapgoFirebaseRemoteConfigPlugin"],
+            path: "ios/PluginTests")
     ]
 )
