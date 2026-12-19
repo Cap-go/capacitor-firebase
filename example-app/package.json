@@ -1,0 +1,22 @@
+{
+  "name": "capacitor-firebase-authentication-maestro-example",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Capacitor app used by the Maestro e2e flows for the @capgo Firebase plugins (iOS: authentication, Android: authentication, app-check, messaging, performance).",
+  "scripts": {
+    "sync:ios": "cap sync ios",
+    "sync:android": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.0.0",
+    "@capacitor/core": "8.0.0",
+    "@capacitor/ios": "8.0.0",
+    "@capgo/capacitor-firebase-app-check": "file:../packages/appcheck",
+    "@capgo/capacitor-firebase-authentication": "file:../packages/authentication",
+    "@capgo/capacitor-firebase-messaging": "file:../packages/messaging",
+    "@capgo/capacitor-firebase-performance": "file:../packages/performance"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.0.0"
+  }
+}

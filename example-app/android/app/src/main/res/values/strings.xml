@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FirebaseAuthMaestro</string>
+    <string name="title_activity_main">FirebaseAuthMaestro</string>
+    <string name="package_name">app.capgo.firebase.auth.maestro</string>
+    <string name="custom_url_scheme">app.capgo.firebase.auth.maestro</string>
+</resources>

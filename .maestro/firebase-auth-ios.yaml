@@ -1,0 +1,13 @@
+# iOS e2e for @capgo/capacitor-firebase-authentication (example-app).
+# Run through scripts/run-ios-maestro-firebase-auth.sh, which installs the app,
+# launches it with the console attached and checks the native plugin log after this flow.
+# The result line is written only from the settled getCurrentUser() promise.
+appId: app.capgo.firebase.auth.maestro
+---
+- extendedWaitUntil:
+    visible:
+      text: 'getCurrentUser resolved \{"user":null\}'
+    timeout: 30000
+- assertNotVisible:
+    text: "getCurrentUser rejected.*"
+- takeScreenshot: firebase-auth-ios-result
