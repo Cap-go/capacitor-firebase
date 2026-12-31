@@ -4,6 +4,7 @@ enum CustomError: Error {
     case apiKeyInvalid
     case apiKeyMissing
     case appAlreadyExists
+    case firebaseNotConfigured
     case applicationIdInvalid
     case applicationIdMissing
     case gcmSenderIdMissing
@@ -26,6 +27,8 @@ extension CustomError: LocalizedError {
             return NSLocalizedString("options.apiKey must be provided.", comment: "apiKeyMissing")
         case .appAlreadyExists:
             return NSLocalizedString("An app with this name already exists.", comment: "appAlreadyExists")
+        case .firebaseNotConfigured:
+            return NSLocalizedString("Firebase is not configured: GoogleService-Info.plist is missing from the app bundle.", comment: "firebaseNotConfigured")
         case .applicationIdInvalid:
             return NSLocalizedString("options.applicationId must be an iOS app ID.", comment: "applicationIdInvalid")
         case .applicationIdMissing:
