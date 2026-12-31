@@ -24,6 +24,7 @@ import type {
   GetCountFromServerResult,
   GetDocumentOptions,
   GetDocumentResult,
+  GetPluginVersionResult,
   RemoveSnapshotListenerOptions,
   SetDocumentOptions,
   TerminateOptions,
@@ -214,5 +215,9 @@ export class FirebaseFirestoreClient implements FirebaseFirestorePlugin {
         data: op.data ? serializeData(op.data) : op.data,
       })),
     });
+  }
+
+  async getPluginVersion(): Promise<GetPluginVersionResult> {
+    return this.plugin.getPluginVersion();
   }
 }

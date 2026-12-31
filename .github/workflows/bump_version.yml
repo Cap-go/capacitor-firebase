@@ -85,7 +85,7 @@ jobs:
               # Keep plugin major aligned with Capacitor major:
               # never allow CI to bump from 8.x -> 9.x just because it sees old `feat!` history
               # or because it can't find previous tags for this tag namespace yet.
-              DRY_OUT="$(bunx capacitor-plugin-standard-version@latest "${args[@]}" --dry-run 2>&1 || true)"
+              DRY_OUT="$(bunx @capgo/capacitor-plugin-standard-version@latest "${args[@]}" --dry-run 2>&1 || true)"
               NEXT_VERSION="$(printf '%s\n' "$DRY_OUT" | sed -n 's/.*bumping version in .* from [^ ]* to \([^ ]*\).*/\1/p' | tail -n 1)"
 
               release_as=()
@@ -101,7 +101,7 @@ jobs:
                 release_as=(--release-as patch)
               fi
 
-              bunx capacitor-plugin-standard-version@latest "${args[@]}" "${release_as[@]}"
+              bunx @capgo/capacitor-plugin-standard-version@latest "${args[@]}" "${release_as[@]}"
 
               # Create the actual tag ourselves to avoid collisions between packages (both would otherwise tag "8.0.2").
               NEW_VERSION="$(node -p "require('./package.json').version")"
