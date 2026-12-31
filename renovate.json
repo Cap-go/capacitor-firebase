@@ -28,13 +28,6 @@
         "cocoapods",
         "swift-pm"
       ],
-      "automerge": true,
-      "automergeType": "branch",
-      "platformAutomerge": true,
-      "schedule": [
-        "at any time"
-      ],
-      "minimumReleaseAge": "0 days",
       "updatePinnedDependencies": true,
       "rangeStrategy": "bump",
       "semanticCommits": "disabled",
