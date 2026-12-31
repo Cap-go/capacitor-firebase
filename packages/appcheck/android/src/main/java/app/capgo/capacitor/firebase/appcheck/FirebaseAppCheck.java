@@ -1,7 +1,14 @@
 package app.capgo.capacitor.firebase.appcheck;
 
-import android.util.Log;
 import androidx.annotation.NonNull;
+import app.capgo.capacitor.firebase.appcheck.classes.events.TokenChangedEvent;
+import app.capgo.capacitor.firebase.appcheck.classes.options.GetTokenOptions;
+import app.capgo.capacitor.firebase.appcheck.classes.options.InitializeOptions;
+import app.capgo.capacitor.firebase.appcheck.classes.options.SetTokenAutoRefreshEnabledOptions;
+import app.capgo.capacitor.firebase.appcheck.classes.results.GetTokenResult;
+import app.capgo.capacitor.firebase.appcheck.interfaces.EmptyResultCallback;
+import app.capgo.capacitor.firebase.appcheck.interfaces.NonEmptyResultCallback;
+import com.google.firebase.appcheck.AppCheckToken;
 import com.google.firebase.appcheck.FirebaseAppCheck.AppCheckListener;
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory;
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory;
@@ -9,14 +16,14 @@ import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderF
 public class FirebaseAppCheck {
 
     @NonNull
-    private final FirebaseAppCheckPlugin plugin;
+    private final AppCheckListener appCheckListener;
 
     @NonNull
-    private final AppCheckListener appCheckListener;
+    private final FirebaseAppCheckPlugin plugin;
 
     public FirebaseAppCheck(@NonNull FirebaseAppCheckPlugin plugin) {
         this.plugin = plugin;
-        this.appCheckListener = this.plugin::handleTokenChanged;
+        this.appCheckListener = this::handleTokenChanged;
         getFirebaseAppCheckInstance().addAppCheckListener(appCheckListener);
     }
 
@@ -24,33 +31,38 @@ public class FirebaseAppCheck {
         getFirebaseAppCheckInstance().removeAppCheckListener(appCheckListener);
     }
 
-    public void getToken(boolean forceRefresh, final GetTokenResultCallback resultCallback) {
+    public void getToken(@NonNull GetTokenOptions options, @NonNull NonEmptyResultCallback<GetTokenResult> callback) {
         getFirebaseAppCheckInstance()
-            .getAppCheckToken(forceRefresh)
+            .getAppCheckToken(options.getForceRefresh())
             .addOnSuccessListener(appCheckToken -> {
-                resultCallback.success(appCheckToken.getToken(), appCheckToken.getExpireTimeMillis());
+                GetTokenResult result = new GetTokenResult(appCheckToken.getToken(), appCheckToken.getExpireTimeMillis());
+                callback.success(result);
             })
-            .addOnFailureListener(exception -> {
-                Log.w(FirebaseAppCheckPlugin.TAG, "Get App Check token failed.", exception);
-                resultCallback.error(exception.getMessage());
-            });
+            .addOnFailureListener(exception -> callback.error(exception));
     }
 
-    public void initialize(boolean debug, boolean isTokenAutoRefreshEnabled) {
-        if (debug) {
+    public void initialize(@NonNull InitializeOptions options, @NonNull EmptyResultCallback callback) {
+        if (options.getDebug()) {
             getFirebaseAppCheckInstance()
-                .installAppCheckProviderFactory(DebugAppCheckProviderFactory.getInstance(), isTokenAutoRefreshEnabled);
+                .installAppCheckProviderFactory(DebugAppCheckProviderFactory.getInstance(), options.isTokenAutoRefreshEnabled());
         } else {
             getFirebaseAppCheckInstance()
-                .installAppCheckProviderFactory(PlayIntegrityAppCheckProviderFactory.getInstance(), isTokenAutoRefreshEnabled);
+                .installAppCheckProviderFactory(PlayIntegrityAppCheckProviderFactory.getInstance(), options.isTokenAutoRefreshEnabled());
         }
+        callback.success();
     }
 
-    public void setTokenAutoRefreshEnabled(boolean enabled) {
-        getFirebaseAppCheckInstance().setTokenAutoRefreshEnabled(enabled);
+    public void setTokenAutoRefreshEnabled(@NonNull SetTokenAutoRefreshEnabledOptions options, @NonNull EmptyResultCallback callback) {
+        getFirebaseAppCheckInstance().setTokenAutoRefreshEnabled(options.getEnabled());
+        callback.success();
     }
 
     private com.google.firebase.appcheck.FirebaseAppCheck getFirebaseAppCheckInstance() {
         return com.google.firebase.appcheck.FirebaseAppCheck.getInstance();
+    }
+
+    private void handleTokenChanged(@NonNull AppCheckToken token) {
+        TokenChangedEvent event = new TokenChangedEvent(token.getToken());
+        plugin.notifyTokenChangedListeners(event);
     }
 }
