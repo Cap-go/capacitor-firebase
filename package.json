@@ -24,7 +24,7 @@
     "affected:fmt": "turbo run fmt --affected",
     "affected:docgen": "turbo run docgen --affected",
     "affected:build": "turbo run build --affected",
-    "affected:ios:pod:install": "turbo run ios:pod:install --affected --concurrency=1 --no-cache",
+    "affected:ios:pod:install": "node scripts/ios-prewarm-simulator.mjs && turbo run ios:pod:install --affected --concurrency=1 --no-cache",
     "affected:ios:spm:install": "turbo run ios:spm:install --affected --concurrency=1 --no-cache",
     "changeset": "changeset",
     "release": "npm run build && changeset publish",
