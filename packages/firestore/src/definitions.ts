@@ -184,6 +184,24 @@ export interface FirebaseFirestorePlugin {
    * @since 6.1.0
    */
   writeBatch(options: WriteBatchOptions): Promise<void>;
+  /**
+   * Get the version of this plugin.
+   *
+   * @since 8.6.3
+   */
+  getPluginVersion(): Promise<GetPluginVersionResult>;
+}
+
+/**
+ * @since 8.6.3
+ */
+export interface GetPluginVersionResult {
+  /**
+   * The semantic version of this plugin.
+   *
+   * @since 8.6.3
+   */
+  version: string;
 }
 
 /**

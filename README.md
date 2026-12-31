@@ -3,7 +3,7 @@
 <div align="center">
   <p><b>Capgo</b>: push fixes to your Capacitor users in minutes, build signed iOS and Android apps without a Mac, and roll back in one click.</p>
   <h2><a href="https://capgo.app/register/?ref=plugin_firebase">➡️ Get started for free</a></h2>
-  <p>14-day unlimited free trial. No credit card required</p>
+  <p>14-day free trial</p>
 </div>
 
 <br />
@@ -141,3 +141,16 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 See [LICENSE](./LICENSE).
 
 [^1]: This project is not affiliated with, endorsed by, sponsored by, or approved by Google LLC or any of their affiliates or subsidiaries.
+
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-social-login`](https://github.com/Cap-go/capacitor-social-login) ([docs](https://capgo.app/docs/plugins/social-login/)) — Social & OAuth2 login without Firebase Auth (`@capgo/capacitor-firebase-authentication`). Use when you want native Google/Apple/Facebook/OAuth2 login against your own backend without Firebase.
+- [`@capgo/capacitor-oauth`](https://github.com/Cap-go/capacitor-oauth) ([docs](https://capgo.app/docs/plugins/oauth/)) — Generic OAuth 2.0 / OIDC PKCE login without Firebase Auth. Use for Okta/Auth0/Entra ID/Keycloak/Cognito without Firebase.
+- [`@capgo/capacitor-app-attest`](https://github.com/Cap-go/capacitor-app-attest) ([docs](https://capgo.app/docs/plugins/app-attest/)) — Direct Apple App Attest & Google Play Integrity attestation without Firebase App Check (`@capgo/capacitor-firebase-app-check`). Use when verifying attestation tokens directly on your own backend.
+- [`@capgo/capacitor-device-integrity`](https://github.com/Cap-go/capacitor-device-integrity) ([docs](https://capgo.app/docs/plugins/device-integrity/)) — Direct Play Integrity, Widevine, App Attest & DeviceCheck fraud signals without Firebase App Check. Use when collecting device integrity signals without Firebase.
+- [`@capgo/capacitor-rich-notifications`](https://github.com/Cap-go/capacitor-rich-notifications) ([docs](https://capgo.app/docs/plugins/rich-notifications/)) — Rich local notifications, channels, progress bars, and scheduling complementing remote push in `@capgo/capacitor-firebase-messaging`. Often paired with Firebase Cloud Messaging to render rich local notifications from data-only push payloads.
+
+<!-- capgo-related-plugins:end -->
